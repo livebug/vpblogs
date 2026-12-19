@@ -77,6 +77,17 @@
           class="shape-fill"
         />
       </template>
+      <template v-else-if="figure.variant === 'two-lines' || figure.variant === 'three-lines'">
+        <g v-if="figure.variant === 'two-lines'">
+          <line x1="60" y1="18" x2="60" y2="74" stroke="#263754" stroke-width="6" stroke-linecap="round" />
+          <line x1="100" y1="18" x2="100" y2="74" stroke="#263754" stroke-width="6" stroke-linecap="round" />
+        </g>
+        <g v-else>
+          <line x1="48" y1="18" x2="48" y2="74" stroke="#263754" stroke-width="5" stroke-linecap="round" />
+          <line x1="80" y1="18" x2="80" y2="74" stroke="#263754" stroke-width="5" stroke-linecap="round" />
+          <line x1="112" y1="18" x2="112" y2="74" stroke="#263754" stroke-width="5" stroke-linecap="round" />
+        </g>
+      </template>
     </template>
 
     <template v-else-if="figure.kind === 'icon'">
@@ -94,6 +105,36 @@
           fill="#4f9be8"
         />
         <path d="M-7 5c1 6 4 10 9 12" fill="none" stroke="#d9efff" stroke-width="3" stroke-linecap="round" />
+      </g>
+      <g v-else-if="figure.icon === 'heels'" transform="translate(80 47) scale(1.18)">
+        <path d="M-18 8c0-6 4-12 10-14l8-2c4-1 6 1 6 5v6c0 3-2 5-5 5h-14c-3 0-5-2-5-5Z" fill="#e84393" />
+        <path d="M-8 8v14c0 2-1 3-3 3h-4c-2 0-3-1-3-3V8" fill="#e84393" />
+        <rect x="-20" y="22" width="28" height="3" rx="1.5" fill="#c0392b" />
+      </g>
+      <g v-else-if="figure.icon === 'pipe'" transform="translate(80 47) scale(1.18)">
+        <path d="M-12-8h8c4 0 6 2 6 6v4c0 4-2 6-6 6h-4v8c0 3-2 5-5 5h-6c-3 0-5-2-5-5v-20c0-3 2-4 4-4Z" fill="#8B4513" />
+        <ellipse cx="-4" cy="-8" rx="6" ry="3" fill="#A0522D" />
+        <path d="M2-2c4 0 8 2 10 6" fill="none" stroke="#666" stroke-width="2" stroke-linecap="round" />
+      </g>
+      <g v-else-if="figure.icon === 'sun'" transform="translate(80 47) scale(1.18)">
+        <circle cx="0" cy="0" r="16" fill="#f39c12" />
+        <g v-for="i in 8" :key="i" :transform="`rotate(${i * 45})`">
+          <line x1="0" y1="-20" x2="0" y2="-28" stroke="#f39c12" stroke-width="3" stroke-linecap="round" />
+        </g>
+      </g>
+      <g v-else-if="figure.icon === 'moon'" transform="translate(80 47) scale(1.18)">
+        <path d="M8-18c-10 0-18 8-18 18s8 18 18 18c4 0 8-1 11-4-6 2-13-1-16-7s-1-13 5-17c-2-1-4-1-6-1Z" fill="#f1c40f" />
+      </g>
+      <g v-else-if="figure.icon === 'teapot'" transform="translate(80 47) scale(1.18)">
+        <ellipse cx="0" cy="4" rx="18" ry="14" fill="#7f8c8d" />
+        <path d="M18 0c6-2 10 2 8 8" fill="none" stroke="#7f8c8d" stroke-width="4" stroke-linecap="round" />
+        <path d="M-18 2c-4 0-6 2-6 6s2 6 6 6" fill="none" stroke="#7f8c8d" stroke-width="3" stroke-linecap="round" />
+        <ellipse cx="0" cy="-10" rx="8" ry="4" fill="#95a5a6" />
+        <circle cx="0" cy="-14" r="3" fill="#7f8c8d" />
+      </g>
+      <g v-else-if="figure.icon === 'cup'" transform="translate(80 47) scale(1.18)">
+        <path d="M-14-12h28v20c0 6-4 10-10 10h-8c-6 0-10-4-10-10Z" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="2" />
+        <path d="M14-4c4 0 6 2 6 6s-2 6-6 6" fill="none" stroke="#bdc3c7" stroke-width="3" stroke-linecap="round" />
       </g>
       <g v-else transform="translate(80 47) scale(1.18)">
         <g v-for="index in 6" :key="index" :transform="`rotate(${index * 60})`">

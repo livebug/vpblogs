@@ -30,6 +30,15 @@
 
     <QuizFormulaFigure v-else-if="figure.kind === 'formula'" :figure="figure" />
 
+    <span
+      v-else-if="figure.kind === 'word'"
+      class="qfig__word"
+      :class="{
+        'is-long': Array.from(figure.text).length > 6,
+        'is-xlong': Array.from(figure.text).length > 7,
+      }"
+    >{{ figure.text }}</span>
+
     <QuizBiology
       v-else-if="figure.kind === 'chromosome'"
       :figure="figure"
