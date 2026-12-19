@@ -24,7 +24,8 @@ const vitePressOptions = {
       { text: 'About', link: '/note/about' },
       { text: 'Tags', link: '/note/tags' },
       { text: 'Timeline', link: '/note/timeline' },
-      { text: '监管周报', link: '/regwatch/' }
+      { text: '监管周报', link: '/regwatch/' },
+      { text: '游戏', link: '/games/' }
     ],
     socialLinks: [
       { icon: 'github', link: 'https://github.com/livebug' }

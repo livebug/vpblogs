@@ -9,6 +9,8 @@ import ToTop from './components/ToTop.vue'
 import ExportPdf from './components/ExportPdf.vue'
 import RangeJt from './components/RangeJt.vue'
 import HeroIcon from './components/HeroIcon.vue'
+import GameZone from './components/games/GameZone.vue'
+import ToiletQuest from './components/games/ToiletQuest.vue'
 import './custom.css'
 
 // 只需添加以下一行代码，引入时间线样式
@@ -40,5 +42,7 @@ export default {
     app.component('GitTimeline',GitTimeline);
     app.component("RandomJiTiao", RangeJt); // 标签页 
     app.component("TagsPage", TagsPage); // 标签页 
+    app.component("GameZone", GameZone); // 小游戏专区
+    app.component("ToiletQuest", ToiletQuest); // 找到女厕所
   }
 } satisfies Theme
