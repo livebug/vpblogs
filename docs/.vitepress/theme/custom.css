@@ -2,6 +2,29 @@
   max-width: 100% !important;
 }
 
+/* ========== 宽屏自适应文档宽度 ========== */
+/* 默认正文栏只有 688px，大屏两侧留白过多。1440px 以上随视口放宽，上限 960px。
+   周报页（body.regwatch-page）保持 A4 宽度 794px，不参与自适应。 */
+@media (min-width: 1440px) {
+  :root {
+    /* 默认布局上限 1440px；放宽后正文才有伸展空间，超过 1760px 后重新居中 */
+    --vp-layout-max-width: min(100vw, 1760px);
+  }
+
+  /* 常规文档页（有左侧菜单 + 右侧目录） */
+  body:not(.regwatch-page) .VPDoc.has-aside .content-container {
+    max-width: clamp(688px, 56vw, 960px);
+  }
+
+  /* 无侧栏文档页：同步放宽外层容器与正文栏 */
+  body:not(.regwatch-page) .VPDoc:not(.has-sidebar) .content {
+    max-width: clamp(752px, 56vw, 960px);
+  }
+  body:not(.regwatch-page) .VPDoc:not(.has-sidebar) .container {
+    max-width: clamp(1104px, calc(56vw + 352px), 1312px);
+  }
+}
+
 /* ========== Mermaid 图表尺寸约束 ========== */
 /* 限制图表最大宽度，适配内容区域 */
 .vp-doc .mermaid-wrapper,
