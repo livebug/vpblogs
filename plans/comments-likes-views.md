@@ -264,4 +264,4 @@ CREATE TABLE IF NOT EXISTS page_likes (
 | D1 | 库 `vpblogs-stats` 已建（APAC），迁移 `0001_init.sql` 已应用 |
 | 站点 | `PostStats` / `PostComments` 已接入 `doc-after`；本地预览验证了评论加载、阅读 +1、点赞、SPA 路由切换、暗色主题切换 |
 | 验收 | `pnpm stats:test` 6/6 通过；`pnpm docs:build` 通过 |
-| 待决定 | `*.workers.dev` 在本机大陆网络 TLS 握手失败；统计接口需绑定 Cloudflare 自定义域名或增加大陆可达中转后，才能直接显示在站点上 |
+| 上线状态 | 2026-12-20 已按 `workers.dev` 方案提交并上线，GitHub Pages 部署成功；评论可用。`*.workers.dev` 在本机大陆网络 TLS 握手失败，大陆读者会看到“统计暂不可用”；后续可绑定 Cloudflare 自定义域名或增加大陆可达中转 |
