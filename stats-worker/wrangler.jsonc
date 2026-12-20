@@ -1,0 +1,20 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "vpblogs-stats",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-20",
+  "observability": {
+    "enabled": true
+  },
+  "vars": {
+    "ALLOWED_ORIGINS": "https://livebug.github.io,http://localhost:5173,http://127.0.0.1:5173,http://localhost:4173,http://127.0.0.1:4173"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "vpblogs-stats",
+      "database_id": "81b519f5-a27f-4764-9a9d-816fa14cf5e0",
+      "migrations_dir": "migrations"
+    }
+  ]
+}

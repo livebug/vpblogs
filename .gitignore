@@ -11,4 +11,6 @@ temp
 examples-temp
 node_modules
 pnpm-global
+.wrangler
+stats-worker/.dev.vars
 TODOs.md

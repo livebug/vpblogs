@@ -4,14 +4,21 @@
     "vitepress": "^1.5.0",
     "vitepress-markdown-timeline": "^1.2.2",
     "vitepress-mermaid-renderer": "^1.1.27",
-    "vitepress-sidebar": "^1.30.2"
+    "vitepress-sidebar": "^1.30.2",
+    "wrangler": "^4.176.0"
   },
   "scripts": {
     "docs:build": "node scripts/git-log-to-json.js && vitepress build docs",
     "docs:dev": "node scripts/git-log-to-json.js && vitepress dev docs",
-    "docs:preview": "node scripts/git-log-to-json.js &&  vitepress preview docs"
+    "docs:preview": "node scripts/git-log-to-json.js &&  vitepress preview docs",
+    "stats:dev": "wrangler d1 migrations apply vpblogs-stats --local --persist-to .temp/stats-dev --config stats-worker/wrangler.jsonc --force && wrangler dev --config stats-worker/wrangler.jsonc --local --port 8787 --persist-to .temp/stats-dev --var VISITOR_HASH_SECRET:dev-only-secret",
+    "stats:migrate": "wrangler d1 migrations apply vpblogs-stats --remote --config stats-worker/wrangler.jsonc --force",
+    "stats:migrate:local": "wrangler d1 migrations apply vpblogs-stats --local --persist-to .temp/stats-dev --config stats-worker/wrangler.jsonc --force",
+    "stats:deploy": "wrangler deploy --config stats-worker/wrangler.jsonc",
+    "stats:test": "node scripts/test-stats.mjs"
   },
   "dependencies": {
+    "@giscus/vue": "^3.1.1",
     "@types/node": "^22.13.5",
     "fs-extra": "^11.3.0",
     "vue": "^3.5.13"

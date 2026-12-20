@@ -3,6 +3,8 @@ import { withSidebar } from 'vitepress-sidebar';
 import { VitePressSidebarOptions } from 'vitepress-sidebar/types';
 import timelinePlugin from 'vitepress-markdown-timeline';
 
+// 生产值在部署 Worker 后固定下来；本地联调可用环境变量覆盖
+const statsApiBase = process.env.STATS_API_BASE ?? '';
 
 const vitePressOptions = {
   // VitePress's options here...
@@ -34,6 +36,25 @@ const vitePressOptions = {
       level:[2,4]
     }
     ,commitRepoUrl: 'https://github.com/livebug/vpblogs/',
+    comments: {
+      provider: 'giscus',
+      repo: 'livebug/vpblogs',
+      repoId: 'R_kgDONo7_9Q',
+      category: 'Announcements',
+      categoryId: 'DIC_kwDONo7_9c4DN65t',
+      mapping: 'specific',
+      strict: '1',
+      reactionsEnabled: '1',
+      emitMetadata: '0',
+      inputPosition: 'top',
+      lightTheme: 'light',
+      darkTheme: 'dark',
+      lang: 'zh-CN',
+      loading: 'lazy',
+    },
+    stats: {
+      apiBase: statsApiBase,
+    },
   },
 };
 

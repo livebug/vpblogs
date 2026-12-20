@@ -11,6 +11,8 @@ import RangeJt from './components/RangeJt.vue'
 import HeroIcon from './components/HeroIcon.vue'
 import GameZone from './components/games/GameZone.vue'
 import ToiletQuest from './components/games/ToiletQuest.vue'
+import PostStats from './components/PostStats.vue'
+import PostComments from './components/PostComments.vue'
 import './custom.css'
 
 // 只需添加以下一行代码，引入时间线样式
@@ -34,7 +36,8 @@ export default {
 
     return h(DefaultTheme.Layout, null, {
       'layout-bottom': () => h('div', [h(ToTop), h(ExportPdf)]), // 注入到底部插槽
-      'home-hero-before': () => h(HeroIcon) // 替换首页 Hero 图片
+      'home-hero-before': () => h(HeroIcon), // 替换首页 Hero 图片
+      'doc-after': () => h('div', { class: 'post-engagement' }, [h(PostStats), h(PostComments)])
     })
   },
   enhanceApp({ app }) {
