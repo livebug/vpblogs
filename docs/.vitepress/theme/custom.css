@@ -109,6 +109,7 @@
   .VPBackdrop,
   .back-to-top,
   .export-pdf,
+  .post-engagement,
   .VPDocFooter {
     display: none !important;
   }
@@ -143,39 +144,99 @@
   .vp-doc h2 {
     font-size: 14pt;
     margin-top: 18pt;
+    break-after: avoid;
     page-break-after: avoid;
   }
   .vp-doc h3 {
     font-size: 12pt;
+    break-after: avoid;
     page-break-after: avoid;
   }
 
-  /* 表格与图表尽量不跨页 */
+  /* 表格与图表尽量不跨页；仅对较短表格生效——
+     超过一页高度的表格必须允许内部断行，否则整表后移会留下大片空白 */
   .vp-doc table {
     font-size: 9pt;
-    page-break-inside: avoid;
-  }
-  .vp-doc img,
-  .vp-doc svg {
-    max-width: 100% !important;
-    height: auto !important;
-    page-break-inside: avoid;
+    break-inside: auto;
+    page-break-inside: auto;
   }
   .vp-doc tr,
   .vp-doc li {
     page-break-inside: avoid;
   }
 
-  /* 正文链接不显示蓝色，外部链接补印 URL 便于纸质核对 */
+  /* ========== 图表与图注：成块、不截断 ========== */
+  /* Firefox 对 img/svg 自身设 break-inside: avoid 仍可能被分页切开，
+     必须在包含图片的父块（段落）上整体避免拆分。 */
+  .vp-doc p:has(img),
+  .vp-doc div:has(> img) {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  /* 图片尽量与其前面的标题/文字同页，避免「标题孤悬页尾、图在下页」 */
+  .vp-doc p:has(img),
+  .vp-doc div:has(> img) {
+    break-before: avoid;
+    page-break-before: avoid;
+  }
+
+  /* 超高图等比缩到一页可用高度内，防止溢出页边被裁切 */
+  .vp-doc img,
+  .vp-doc svg {
+    max-width: 100% !important;
+    height: auto !important;
+    max-height: 230mm;
+  }
+
+  /* 打印时由 ExportPdf.vue 生成的 keep 分组块：标题+图+图注整块不拆 */
+  .vp-doc .print-keep {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  /* 紧跟图片的 blockquote 视为图注：与图片保持同页，且自身不拆分 */
+  .vp-doc p:has(img) + blockquote,
+  .vp-doc div:has(> img) + blockquote {
+    break-before: avoid;
+    page-break-before: avoid;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* 短引用块（图注、说明）本身不跨页 */
+  .vp-doc blockquote {
+    break-inside: avoid;
+  }
+
+  /* 长表跨页时在每页重复表头 */
+  .vp-doc thead {
+    display: table-header-group;
+  }
+
+  /* 段落断页排版：避免页首/页尾孤行 */
+  .vp-doc p {
+    orphans: 3;
+    widows: 3;
+  }
+
+  /* 正文链接不显示蓝色，外部链接补印 URL 便于纸质核对。
+     URL 必须用 inline-block“芯片”截断：普通行内长 URL 在 Gecko 的分页碎片化里
+     会把行盒撑满整页，导致来源列表每条独占一页（url-block 方案同样复现）。 */
   .vp-doc a {
     color: #000;
     text-decoration: none;
   }
   .vp-doc a[href^="http"]::after {
-    content: " (" attr(href) ")";
+    content: attr(href);
+    display: inline-block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: baseline;
     font-size: 8pt;
     color: #555;
-    word-break: break-all;
   }
 }
 

@@ -22,7 +22,39 @@ watchEffect(() => {
 })
 
 function exportPdf() {
+  keepFigureGroups()
   window.print()
+}
+
+// 打印前把「标题 + 图片段落 + 图注」包成一个整体块，保证不分页拆散。
+// Gecko 不支持 break-after: avoid，纯 CSS 无法阻止标题孤悬页尾，只能在 DOM 上分组。
+// 打印结束后恢复原 DOM，不影响屏幕显示。
+function keepFigureGroups() {
+  if (typeof document === 'undefined') return
+  const doc = document.querySelector('.vp-doc') ?? document.body
+  doc.querySelectorAll('p:has(img)').forEach((p) => {
+    if (p.closest('.print-keep')) return
+    const prev = p.previousElementSibling
+    const next = p.nextElementSibling
+    const wrap = document.createElement('div')
+    wrap.className = 'print-keep'
+    p.parentNode?.insertBefore(wrap, p)
+    if (prev && /^H[1-6]$/.test(prev.tagName)) wrap.appendChild(prev)
+    wrap.appendChild(p)
+    if (next && next.tagName === 'BLOCKQUOTE') wrap.appendChild(next)
+  })
+}
+
+function unwrapFigureGroups() {
+  if (typeof document === 'undefined') return
+  document.querySelectorAll('.print-keep').forEach((wrap) => {
+    while (wrap.firstChild) wrap.parentNode?.insertBefore(wrap.firstChild, wrap)
+    wrap.remove()
+  })
+}
+
+if (typeof window !== 'undefined') {
+  window.addEventListener('afterprint', unwrapFigureGroups, { once: true })
 }
 </script>
 
