@@ -9,6 +9,8 @@ tags:
 
 > 通过 Antlr4 解析 SQL 语法树，用 Go 实现 SQL 血缘分析、表依赖提取等能力。
 
+> **2026-12 更新**：这个方向已经演进为 **UniSqlAST**，并整理成了四场 PPT 风格的设计演讲。想直接看设计全景，可以进入 [UniSqlAST 设计展台](/learn/UniSqlAST/)。
+
 ## 为什么用 Go + Antlr4 做 SQL 分析
 
 在大数据开发中，经常需要分析 ETL 脚本中的 SQL 语句——提取表依赖关系、字段血缘、SQL 改写等。Antlr4 是工业级的语法解析器生成器，配合 Go 的高并发特性，非常适合构建 SQL 分析工具。
@@ -175,4 +177,3 @@ antlr4 -Dlanguage=Go -o parser HiveLexer.g4 HiveParser.g4
 ## 小结
 
 Go + Antlr4 的组合非常适合构建轻量级 SQL 分析工具。核心思路是：获取语法文件 → 生成 Go 代码 → 实现 Listener/Visitor → 提取所需信息。由于 Go 生成的二进制文件可直接分发，特别适合在 CI/CD 流程或离线环境中使用。
-

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UniSqlAST 设计展台 · antlr4-sql-go</title>
+  <meta name="description" content="UniSqlAST 设计展台：四场 PPT 风格的设计演讲，讲统一 AST、方言插件、字段血缘与工程化。">
+  <link rel="stylesheet" href="./assets/deck.css">
+</head>
+<body class="hub-page" style="--accent:#5eead4; --accent-2:#60a5fa; --accent-3:#c084fc;">
+  <div class="hub-wrap">
+    <header class="hub-nav">
+      <a class="hub-brand" href="./index.html"><span class="brand-dot"></span> UniSqlAST · Design Series</a>
+      <a class="back" href="/vpblogs/learn/UniSqlAST/">← 返回博客文章</a>
+    </header>
+
+    <section class="hub-hero">
+      <div class="hub-kicker">ANTLR4-SQL-GO · DESIGN SERIES</div>
+      <h1 class="hub-title">UniSqlAST<br>设计展台</h1>
+      <p class="hub-sub">四场 <strong>PPT 风格</strong>的设计演讲：从一棵统一的 AST，到字段级血缘，再到 <strong>十一个仓</strong>的工程纪律。多画图，少废话，讲清楚每个设计决策为什么存在。</p>
+      <div class="hub-stats">
+        <span class="chip accent">4 场演讲</span>
+        <span class="chip">43 页</span>
+        <span class="chip blue">11 个仓</span>
+        <span class="chip">4 个方言</span>
+        <span class="chip warm">6 类血缘边</span>
+      </div>
+      <div class="hub-actions">
+        <a class="btn primary" href="./01-overview.html">从第 1 场开始 →</a>
+        <a class="btn" href="/vpblogs/learn/UniSqlAST/">阅读博客导览</a>
+        <a class="btn" href="https://github.com/livebug/antlr4-sql-go" target="_blank" rel="noreferrer">GitHub 仓库 ↗</a>
+      </div>
+    </section>
+
+    <div class="diagram" style="height:150px; margin: 4px 0 10px">
+      <svg viewBox="0 0 1120 150" role="img" aria-label="从方言到统一语义的链路">
+        <g>
+          <rect x="40" y="34" width="220" height="82" rx="18" class="svg-box accent"/>
+          <text x="150" y="68" text-anchor="middle" class="svg-title">4 方言</text>
+          <text x="150" y="94" text-anchor="middle" class="svg-sub">Hive / StaSql / PgSQL / DB2</text>
+        </g>
+        <g>
+          <rect x="330" y="34" width="220" height="82" rx="18" class="svg-box fill-accent"/>
+          <text x="440" y="68" text-anchor="middle" class="svg-title">UniSqlAST</text>
+          <text x="440" y="94" text-anchor="middle" class="svg-sub">Astdict · Astnode · Walk</text>
+        </g>
+        <g>
+          <rect x="620" y="34" width="220" height="82" rx="18" class="svg-box blue"/>
+          <text x="730" y="68" text-anchor="middle" class="svg-title">LineageGraph</text>
+          <text x="730" y="94" text-anchor="middle" class="svg-sub">字段级 / 表级 / 跨脚本</text>
+        </g>
+        <g>
+          <rect x="910" y="34" width="170" height="82" rx="18" class="svg-box purple"/>
+          <text x="995" y="68" text-anchor="middle" class="svg-title">IDE / 治理</text>
+          <text x="995" y="94" text-anchor="middle" class="svg-sub">诊断 / 影响面</text>
+        </g>
+        <path d="M260 75 L326 75" class="svg-line"/>
+        <path d="M550 75 L616 75" class="svg-line"/>
+        <path d="M840 75 L906 75" class="svg-line"/>
+      </svg>
+    </div>
+
+    <div class="hub-section-head">
+      <h2>四场设计演讲</h2>
+      <span>建议按顺序观看 · 每场约 10 分钟</span>
+    </div>
+    <div class="hub-grid">
+      <a class="deck-card" href="./01-overview.html" style="--accent:#5eead4">
+        <span class="deck-num">01 · OVERVIEW</span>
+        <h3>全景：统一语义底座</h3>
+        <p>为什么需要 UniSqlAST？11 个仓如何分层？一次 SQL 分析要经过哪九个阶段？方言为什么是插件？</p>
+        <div class="deck-tags">
+          <span class="chip accent">架构</span>
+          <span class="chip">流水线</span>
+          <span class="chip">方言插件</span>
+        </div>
+        <span class="deck-cta">进入第 1 场 →</span>
+      </a>
+      <a class="deck-card" href="./02-ast.html" style="--accent:#c084fc">
+        <span class="deck-num">02 · AST</span>
+        <h3>一棵树的野心</h3>
+        <p>Astdict 与 Astnode 为什么是两种形态？生成层如何归一？Walk 如何工作？往返测试为什么是硬指标？</p>
+        <div class="deck-tags">
+          <span class="chip purple">Astdict</span>
+          <span class="chip blue">Astnode</span>
+          <span class="chip">Walk</span>
+          <span class="chip warm">往返验证</span>
+        </div>
+        <span class="deck-cta">进入第 2 场 →</span>
+      </a>
+      <a class="deck-card" href="./03-lineage.html" style="--accent:#34d399">
+        <span class="deck-num">03 · LINEAGE</span>
+        <h3>让 SQL 有记忆</h3>
+        <p>六类血缘边、Resolver 作用域、跨脚本 DAG、增量缓存、影响分析与 token 级语义模型。</p>
+        <div class="deck-tags">
+          <span class="chip accent">字段血缘</span>
+          <span class="chip blue">DAG</span>
+          <span class="chip warm">增量缓存</span>
+          <span class="chip danger">影响分析</span>
+        </div>
+        <span class="deck-cta">进入第 3 场 →</span>
+      </a>
+      <a class="deck-card" href="./04-engineering.html" style="--accent:#fbbf24">
+        <span class="deck-num">04 · ENGINEERING</span>
+        <h3>十一个仓，一个契约</h3>
+        <p>为什么要拆仓？如何按拓扑序发版？13 个构造 × 4 个方言的矩阵如何锁定？三条职责边界在哪里？</p>
+        <div class="deck-tags">
+          <span class="chip warm">11 个仓</span>
+          <span class="chip">契约测试</span>
+          <span class="chip blue">发布纪律</span>
+          <span class="chip success">0 replace</span>
+        </div>
+        <span class="deck-cta">进入第 4 场 →</span>
+      </a>
+    </div>
+
+    <div class="hub-note">
+      <strong>怎么读：</strong>每场都是独立的 16:9 HTML 演示页，支持 <span class="mono">← →</span> 翻页、<span class="mono">O</span> 页面总览、<span class="mono">F</span> 全屏、<span class="mono">P</span> 打印 / 导出 PDF。没有外部依赖，离线也能放。
+    </div>
+
+    <footer class="hub-footer">
+      <span>UniSqlAST · antlr4-sql-go</span>
+      <span>Design Series · 2026-12</span>
+      <a href="/vpblogs/learn/UniSqlAST/">返回博客导览</a>
+    </footer>
+  </div>
+</body>
+</html>

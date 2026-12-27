@@ -19,6 +19,14 @@ tags:
 <div class="tl-group">
 
 <div class="tl-item">
+  <span class="tl-date">12-27</span>
+  <span class="tl-badge new">新增</span>
+  <span class="tl-cat Antlr4">Antlr4</span>
+  <strong>UniSqlAST 设计展台</strong>
+  <small>4 场 PPT 风格设计演讲：统一 AST、方言插件、字段血缘与 11 仓工程化</small>
+</div>
+
+<div class="tl-item">
   <span class="tl-date">05-02</span>
   <span class="tl-badge new">新增</span>
   <span class="tl-cat DevEnv">DevEnv</span>
@@ -390,4 +398,3 @@ tags:
 .dark .tl-badge.new { background: rgba(34, 197, 94, 0.18); color: #4ade80; }
 .dark .tl-badge.upd { background: rgba(96, 165, 250, 0.18); color: #93c5fd; }
 </style>
-

@@ -205,3 +205,206 @@
 body.regwatch-page .vp-doc table {
   width: 100%;
 }
+
+/* ========== UniSqlAST 设计展台：博客导览页 ========== */
+.unisql-hero {
+  position: relative;
+  overflow: hidden;
+  margin: 8px 0 22px;
+  padding: 34px 34px 30px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 24px;
+  background:
+    radial-gradient(720px 260px at 92% 0%, rgba(94, 234, 212, 0.16), transparent 62%),
+    radial-gradient(520px 260px at 0% 100%, rgba(96, 165, 250, 0.12), transparent 64%),
+    var(--vp-c-bg-soft);
+  animation: unisql-rise 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.unisql-kicker {
+  margin-bottom: 14px;
+  font-family: var(--vp-font-family-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--vp-c-brand-1);
+}
+.unisql-hero h2 {
+  margin: 0;
+  border: 0;
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 1.22;
+  letter-spacing: -0.035em;
+}
+.unisql-hero p {
+  max-width: 720px;
+  margin: 16px 0 0;
+  color: var(--vp-c-text-2);
+  font-size: 15px;
+  line-height: 1.8;
+}
+.unisql-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+.unisql-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 999px;
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-1);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.18s ease, transform 0.18s ease, background 0.18s ease;
+}
+.unisql-btn:hover {
+  border-color: var(--vp-c-brand-1);
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+.unisql-btn.primary {
+  border-color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-1);
+  color: #fff;
+}
+.unisql-btn.primary:hover {
+  background: var(--vp-c-brand-2);
+}
+.unisql-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0 30px;
+}
+.unisql-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 18px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 16px;
+  background: var(--vp-c-bg-soft);
+  animation: unisql-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.unisql-stat:nth-child(1) { animation-delay: 0.05s; }
+.unisql-stat:nth-child(2) { animation-delay: 0.1s; }
+.unisql-stat:nth-child(3) { animation-delay: 0.15s; }
+.unisql-stat:nth-child(4) { animation-delay: 0.2s; }
+.unisql-stat strong {
+  color: var(--vp-c-brand-1);
+  font-size: 32px;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.unisql-stat span {
+  color: var(--vp-c-text-2);
+  font-size: 12.5px;
+}
+.unisql-deck-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 16px 0 28px;
+}
+.unisql-deck-link {
+  display: flex;
+  flex-direction: column;
+  min-height: 190px;
+  padding: 22px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 20px;
+  background:
+    radial-gradient(420px 180px at 100% 0%, rgba(94, 234, 212, 0.1), transparent 65%),
+    var(--vp-c-bg-soft);
+  color: var(--vp-c-text-1);
+  text-decoration: none;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+  animation: unisql-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-fill-mode: backwards;
+}
+.unisql-deck-link:nth-child(1) { animation-delay: 0.06s; }
+.unisql-deck-link:nth-child(2) { animation-delay: 0.12s; }
+.unisql-deck-link:nth-child(3) { animation-delay: 0.18s; }
+.unisql-deck-link:nth-child(4) { animation-delay: 0.24s; }
+.unisql-deck-link:hover {
+  transform: translateY(-3px);
+  border-color: var(--vp-c-brand-1);
+  text-decoration: none;
+}
+.unisql-deck-link .unisql-deck-num {
+  font-family: var(--vp-font-family-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  color: var(--vp-c-brand-1);
+}
+.unisql-deck-link h3 {
+  margin: 12px 0 8px;
+  border: 0;
+  font-size: 22px;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+.unisql-deck-link p {
+  margin: 0;
+  color: var(--vp-c-text-2);
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+.unisql-deck-link .unisql-deck-cta {
+  margin-top: auto;
+  padding-top: 16px;
+  color: var(--vp-c-brand-1);
+  font-size: 12.5px;
+  font-weight: 650;
+}
+.unisql-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+.unisql-tag {
+  display: inline-flex;
+  padding: 3px 9px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 999px;
+  color: var(--vp-c-text-3);
+  font-size: 11px;
+  line-height: 1.3;
+}
+.unisql-note {
+  margin: 20px 0 28px;
+  padding: 16px 18px;
+  border: 1px solid var(--vp-c-divider);
+  border-left: 3px solid var(--vp-c-brand-1);
+  border-radius: 14px;
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-2);
+  font-size: 13.5px;
+  line-height: 1.75;
+}
+.unisql-note strong { color: var(--vp-c-text-1); }
+
+@keyframes unisql-rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 720px) {
+  .unisql-hero { padding: 24px 20px; }
+  .unisql-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .unisql-deck-grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .unisql-hero,
+  .unisql-stat,
+  .unisql-deck-link {
+    animation: none !important;
+  }
+}

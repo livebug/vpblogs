@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>十一个仓，一个契约 · UniSqlAST 的工程化</title>
+  <meta name="description" content="UniSqlAST 设计展台第 4 场：11 个仓的拓扑、发布纪律、契约测试矩阵与职责边界。">
+  <link rel="stylesheet" href="./assets/deck.css">
+</head>
+<body data-deck="04 · 工程" style="--accent:#fbbf24; --accent-2:#60a5fa; --accent-3:#c084fc;">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L9,4.5 L0,9 Z" fill="#94a3b8"/></marker>
+      <marker id="arrowAccent" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L9,4.5 L0,9 Z" style="fill:var(--accent)"/></marker>
+      <marker id="arrowBlue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L9,4.5 L0,9 Z" style="fill:var(--accent-2)"/></marker>
+      <marker id="arrowWarm" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L9,4.5 L0,9 Z" style="fill:var(--warm)"/></marker>
+      <marker id="arrowDanger" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L9,4.5 L0,9 Z" style="fill:var(--danger)"/></marker>
+      <marker id="arrowPurple" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L9,4.5 L0,9 Z" style="fill:var(--accent-3)"/></marker>
+    </defs>
+  </svg>
+
+  <main class="deck" id="deck" aria-label="UniSqlAST 工程化设计演讲">
+
+    <!-- 01 · 封面 -->
+    <section class="slide cover" data-chrome="off" data-title="封面：十一个仓，一个契约">
+      <div class="cover-grid">
+        <div class="cover-copy">
+          <div class="cover-kicker"><span class="brand-dot"></span> UniSqlAST · Design Series 04 / 04</div>
+          <h1 class="cover-title gradient smaller">十一个仓，<br>一个契约</h1>
+          <p class="cover-sub">Engineering<br><strong>把架构约束变成发布纪律</strong></p>
+          <p class="cover-desc">拆仓不是目录变多，而是让依赖方向可强制、发布物可引用、CI 可独立验证。</p>
+          <div class="cover-chips chips">
+            <span class="chip accent">11 个仓</span>
+            <span class="chip blue">4 个方言</span>
+            <span class="chip">13 构造矩阵</span>
+            <span class="chip success">0 replace</span>
+          </div>
+          <div class="cover-hint">← → 翻页 · O 总览 · F 全屏 · P 打印 / 导出 PDF</div>
+        </div>
+        <div class="cover-art">
+          <div class="cover-series">04 / 04</div>
+          <svg viewBox="0 0 560 720" role="img" aria-label="11 个仓围绕一个契约">
+            <defs>
+              <radialGradient id="coverGlow4" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#fbbf24" stop-opacity=".2"/>
+                <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <circle cx="280" cy="360" r="240" fill="url(#coverGlow4)"/>
+            <text x="280" y="34" text-anchor="middle" class="svg-tiny">11 REPOS · 1 CONTRACT</text>
+
+            <circle cx="280" cy="360" r="198" fill="none" stroke="rgba(148,163,184,.12)" stroke-dasharray="3 7"/>
+
+            <path d="M280 360 L480 360 M280 360 L442 478 M280 360 L342 550 M280 360 L218 550 M280 360 L118 478 M280 360 L80 360 M280 360 L118 202 M280 360 L218 130 M280 360 L342 130 M280 360 L442 202" class="svg-line faint"/>
+
+            <g>
+              <rect x="190" y="310" width="180" height="100" rx="24" class="svg-box fill-accent"/>
+              <text x="280" y="350" text-anchor="middle" class="svg-title">unisql-ast</text>
+              <text x="280" y="374" text-anchor="middle" class="svg-sub">唯一共享契约</text>
+              <text x="280" y="394" text-anchor="middle" class="svg-tiny">零第三方依赖</text>
+            </g>
+
+            <g>
+              <rect x="425" y="340" width="110" height="40" rx="11" class="svg-box blue"/>
+              <text x="480" y="365" text-anchor="middle" class="svg-mono">parser</text>
+            </g>
+            <g>
+              <rect x="387" y="458" width="110" height="40" rx="11" class="svg-box blue"/>
+              <text x="442" y="483" text-anchor="middle" class="svg-mono">render</text>
+            </g>
+            <g>
+              <rect x="287" y="530" width="110" height="40" rx="11" class="svg-box accent"/>
+              <text x="342" y="555" text-anchor="middle" class="svg-mono">lineage</text>
+            </g>
+            <g>
+              <rect x="163" y="530" width="110" height="40" rx="11" class="svg-box purple"/>
+              <text x="218" y="555" text-anchor="middle" class="svg-mono">hive</text>
+            </g>
+            <g>
+              <rect x="63" y="458" width="110" height="40" rx="11" class="svg-box purple"/>
+              <text x="118" y="483" text-anchor="middle" class="svg-mono">stasql</text>
+            </g>
+            <g>
+              <rect x="25" y="340" width="110" height="40" rx="11" class="svg-box purple"/>
+              <text x="80" y="365" text-anchor="middle" class="svg-mono">pgsql</text>
+            </g>
+            <g>
+              <rect x="63" y="182" width="110" height="40" rx="11" class="svg-box purple"/>
+              <text x="118" y="207" text-anchor="middle" class="svg-mono">db2</text>
+            </g>
+            <g>
+              <rect x="163" y="110" width="110" height="40" rx="11" class="svg-box warm"/>
+              <text x="218" y="135" text-anchor="middle" class="svg-mono">cli</text>
+            </g>
+            <g>
+              <rect x="287" y="110" width="110" height="40" rx="11" class="svg-box warm"/>
+              <text x="342" y="135" text-anchor="middle" class="svg-mono">lsp</text>
+            </g>
+            <g>
+              <rect x="387" y="182" width="110" height="40" rx="11" class="svg-box ghost"/>
+              <text x="442" y="207" text-anchor="middle" class="svg-mono">conformance</text>
+            </g>
+            <text x="280" y="682" text-anchor="middle" class="svg-tiny">依赖单向 · 独立版本 · 独立 CI</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 · 为什么拆 -->
+    <section class="slide" data-kicker="01 / WHY SPLIT" data-title="目录变多，不是目的">
+      <div class="slide-body">
+        <div class="eyebrow">FROM ONE REPO TO ELEVEN</div>
+        <h2 class="slide-title">目录变多，<em>不是目的</em></h2>
+        <p class="slide-lead">拆仓的目标是让依赖方向可强制、发布物可引用、CI 可独立验证。<strong>消费者只看到版本，不看到源码</strong>。</p>
+        <div class="cols-2 grow">
+          <div class="panel danger" style="display:flex;flex-direction:column">
+            <div class="between" style="margin-bottom:10px">
+              <h3 class="panel-title" style="margin:0">拆分前</h3>
+              <span class="chip danger">1 个仓库</span>
+            </div>
+            <div class="code small"><span class="kw">require</span> github.com/livebug/unisql-parser v0.0.0
+<span class="kw">replace</span> github.com/livebug/unisql-parser =&gt; ../unisql-parser</div>
+            <div class="chips" style="margin-top:12px">
+              <span class="chip">clone 全仓</span>
+              <span class="chip">照抄 replace</span>
+              <span class="chip">无 tag</span>
+              <span class="chip">无独立 CI</span>
+            </div>
+            <p class="panel-desc" style="margin-top:12px">目录边界靠人遵守；依赖方向靠约定；发布物无法被外部直接引用。</p>
+            <div class="callout danger" style="margin-top:auto">
+              <span class="mark">↳</span>
+              <span><strong>代价</strong>：依赖方向无法强制，发布物不可复用。</span>
+            </div>
+          </div>
+          <div class="panel accent" style="display:flex;flex-direction:column">
+            <div class="between" style="margin-bottom:10px">
+              <h3 class="panel-title" style="margin:0">拆分后</h3>
+              <span class="chip accent">11 个独立仓</span>
+            </div>
+            <div class="code small"><span class="kw">require</span> github.com/livebug/unisql-parser v0.2.0
+
+<span class="com">// 没有 replace，消费者视角</span></div>
+            <div class="chips" style="margin-top:12px">
+              <span class="chip accent">go get 版本</span>
+              <span class="chip">独立 tag</span>
+              <span class="chip blue">独立 CI</span>
+              <span class="chip success">消费者验证</span>
+            </div>
+            <p class="panel-desc" style="margin-top:12px">依赖方向由 module 系统强制；每个仓独立发布；CI 可在消费者视角验证。</p>
+            <div class="callout" style="margin-top:auto">
+              <span class="mark">↳</span>
+              <span><strong>收益</strong>：依赖方向编译期强制，版本化成品包可引用。</span>
+            </div>
+          </div>
+        </div>
+        <div class="callout" style="margin-top:14px">
+          <span class="mark">↳</span>
+          <span><strong>拆仓不是“目录变多”</strong>，而是把隐式的源码耦合变成显式的版本契约。</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · 仓拓扑 -->
+    <section class="slide" data-kicker="02 / TOPOLOGY" data-title="一张拓扑图，决定发布顺序">
+      <div class="slide-body">
+        <div class="eyebrow">DEPENDENCY DIRECTION</div>
+        <h2 class="slide-title">一张拓扑图，<em>决定发布顺序</em></h2>
+        <p class="slide-lead">应用 → 领域 → 契约；验证仓独立，避免 <span class="mono">parser ↔ lineage</span> 的模块环。<strong>依赖方向是编译期约束，不是口头约定</strong>。</p>
+        <div class="diagram">
+          <svg viewBox="0 0 1120 390" role="img" aria-label="11 个仓的分层拓扑">
+            <rect x="20" y="10" width="1080" height="88" rx="18" class="svg-box ghost"/>
+            <rect x="20" y="112" width="1080" height="132" rx="18" class="svg-box ghost"/>
+            <rect x="20" y="258" width="1080" height="110" rx="18" class="svg-box ghost"/>
+            <text x="38" y="32" class="svg-tiny">APP</text>
+            <text x="38" y="134" class="svg-tiny">DOMAIN</text>
+            <text x="38" y="280" class="svg-tiny">CONTRACT / VERIFY</text>
+
+            <g>
+              <rect x="370" y="22" width="180" height="62" rx="14" class="svg-box blue"/>
+              <text x="460" y="50" text-anchor="middle" class="svg-title small">sql-analyzer</text>
+              <text x="460" y="70" text-anchor="middle" class="svg-sub">CLI</text>
+            </g>
+            <g>
+              <rect x="570" y="22" width="180" height="62" rx="14" class="svg-box blue"/>
+              <text x="660" y="50" text-anchor="middle" class="svg-title small">sql-analyzer-lsp</text>
+              <text x="660" y="70" text-anchor="middle" class="svg-sub">LSP</text>
+            </g>
+
+            <g>
+              <rect x="60" y="134" width="220" height="88" rx="14" class="svg-box accent"/>
+              <text x="170" y="164" text-anchor="middle" class="svg-title small">unisql-lineage</text>
+              <text x="170" y="186" text-anchor="middle" class="svg-sub">血缘 / 批量 / 缓存</text>
+              <text x="170" y="206" text-anchor="middle" class="svg-tiny">编排层</text>
+            </g>
+            <g>
+              <rect x="310" y="134" width="200" height="88" rx="14" class="svg-box accent"/>
+              <text x="410" y="164" text-anchor="middle" class="svg-title small">unisql-parser</text>
+              <text x="410" y="186" text-anchor="middle" class="svg-sub">预处理 + 分发</text>
+              <text x="410" y="206" text-anchor="middle" class="svg-tiny">不依赖具体方言</text>
+            </g>
+            <g>
+              <rect x="540" y="134" width="200" height="88" rx="14" class="svg-box accent"/>
+              <text x="640" y="164" text-anchor="middle" class="svg-title small">unisql-render</text>
+              <text x="640" y="186" text-anchor="middle" class="svg-sub">JSON / Mermaid</text>
+              <text x="640" y="206" text-anchor="middle" class="svg-tiny">输出层</text>
+            </g>
+            <g>
+              <rect x="770" y="134" width="270" height="88" rx="14" class="svg-box purple"/>
+              <text x="905" y="164" text-anchor="middle" class="svg-title small">unisql-dialect-*</text>
+              <text x="905" y="186" text-anchor="middle" class="svg-sub">hive / stasql / pgsql / db2</text>
+              <text x="905" y="206" text-anchor="middle" class="svg-tiny">grammar + gen + listener</text>
+            </g>
+
+            <g>
+              <rect x="310" y="280" width="240" height="68" rx="14" class="svg-box fill-accent"/>
+              <text x="430" y="310" text-anchor="middle" class="svg-title">unisql-ast</text>
+              <text x="430" y="332" text-anchor="middle" class="svg-sub">Astdict / Astnode / Walk</text>
+            </g>
+            <g>
+              <rect x="770" y="280" width="270" height="68" rx="14" class="svg-box ghost"/>
+              <text x="905" y="310" text-anchor="middle" class="svg-title small">unisql-conformance</text>
+              <text x="905" y="332" text-anchor="middle" class="svg-sub">跨仓契约测试 · 不发布</text>
+            </g>
+
+            <path d="M460 84 C420 104 250 104 180 132" class="svg-line thin"/>
+            <path d="M460 84 C450 104 430 116 420 132" class="svg-line thin"/>
+            <path d="M660 84 C650 104 630 116 620 132" class="svg-line thin"/>
+            <path d="M660 84 C760 104 880 108 900 132" class="svg-line thin dashed"/>
+            <path d="M280 178 L306 178" class="svg-line thin"/>
+            <path d="M280 164 C380 116 500 116 536 146" class="svg-line thin"/>
+            <path d="M170 222 C170 260 350 260 410 278" class="svg-line thin"/>
+            <path d="M410 222 L410 276" class="svg-line thin"/>
+            <path d="M640 222 C620 260 500 260 470 278" class="svg-line thin"/>
+            <path d="M905 222 C850 264 600 266 490 278" class="svg-line thin"/>
+            <path d="M905 280 L905 226" class="svg-line thin dashed"/>
+            <path d="M770 314 L554 314" class="svg-line thin dashed"/>
+            <text x="500" y="112" class="svg-tiny">blank import</text>
+            <text x="760" y="264" class="svg-tiny">验证</text>
+            <text x="38" y="382" class="svg-tiny">实线 = 编译依赖 · 虚线 = blank import / 验证 · 依赖方向由 module 系统强制</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · 发布 -->
+    <section class="slide" data-kicker="03 / RELEASE" data-title="发版，也是一条流水线">
+      <div class="slide-body">
+        <div class="eyebrow">TOPOLOGICAL RELEASE</div>
+        <h2 class="slide-title">发版，<em>也是一条流水线</em></h2>
+        <p class="slide-lead">按拓扑序发布：<span class="mono">ast → parser / render / dialects → lineage → apps → conformance</span>。发布脚本剥离 replace，CI 验证消费者视角。</p>
+        <div class="diagram" style="flex:0 0 150px">
+          <svg viewBox="0 0 1120 150" role="img" aria-label="按拓扑序发布">
+            <g>
+              <rect x="45" y="34" width="190" height="58" rx="14" class="svg-box fill-accent"/>
+              <text x="140" y="60" text-anchor="middle" class="svg-title small">unisql-ast</text>
+              <text x="140" y="80" text-anchor="middle" class="svg-tiny">契约层</text>
+            </g>
+            <g>
+              <rect x="265" y="34" width="190" height="58" rx="14" class="svg-box accent"/>
+              <text x="360" y="60" text-anchor="middle" class="svg-title small">parser / render</text>
+              <text x="360" y="80" text-anchor="middle" class="svg-tiny">dialects</text>
+            </g>
+            <g>
+              <rect x="485" y="34" width="190" height="58" rx="14" class="svg-box accent"/>
+              <text x="580" y="60" text-anchor="middle" class="svg-title small">lineage</text>
+              <text x="580" y="80" text-anchor="middle" class="svg-tiny">编排层</text>
+            </g>
+            <g>
+              <rect x="705" y="34" width="190" height="58" rx="14" class="svg-box blue"/>
+              <text x="800" y="60" text-anchor="middle" class="svg-title small">cli / lsp</text>
+              <text x="800" y="80" text-anchor="middle" class="svg-tiny">应用层</text>
+            </g>
+            <g>
+              <rect x="925" y="34" width="160" height="58" rx="14" class="svg-box ghost"/>
+              <text x="1005" y="60" text-anchor="middle" class="svg-title small">conformance</text>
+              <text x="1005" y="80" text-anchor="middle" class="svg-tiny">验证</text>
+            </g>
+            <path d="M235 63 L261 63" class="svg-line"/>
+            <path d="M455 63 L481 63" class="svg-line"/>
+            <path d="M675 63 L701 63" class="svg-line"/>
+            <path d="M895 63 L921 63" class="svg-line"/>
+            <circle cx="248" cy="63" r="3" class="svg-packet warm"/>
+            <circle cx="468" cy="63" r="3" class="svg-packet warm d2"/>
+            <circle cx="688" cy="63" r="3" class="svg-packet warm d3"/>
+            <circle cx="908" cy="63" r="3" class="svg-packet warm d4"/>
+          </svg>
+        </div>
+        <div class="cols-2" style="margin-top:6px">
+          <div class="rows">
+            <div class="code small"><span class="com"># 预演：打印将剥离的 replace 与 tag</span>
+scripts/release.sh v0.1.0 --dry-run
+
+<span class="com"># 按拓扑序发布</span>
+scripts/release.sh v0.1.0</div>
+            <div class="callout">
+              <span class="mark">↳</span>
+              <span><strong>发布 tag 指向的 go.mod 必须干净</strong>：消费者看到的永远是版本化 require。</span>
+            </div>
+          </div>
+          <div class="step-list">
+            <div class="step">
+              <span class="step-num">1</span>
+              <div><h4>剥离 replace</h4><p>备份开发态 go.mod，去掉所有本地 replace。</p></div>
+            </div>
+            <div class="step">
+              <span class="step-num">2</span>
+              <div><h4>go mod tidy / build</h4><p>拉已发布的前置版本；构建失败立即中止。</p></div>
+            </div>
+            <div class="step">
+              <span class="step-num">3</span>
+              <div><h4>commit / tag / push → 恢复开发态</h4><p>每个仓独立 tag；发布后恢复开发副本的 replace，发布物保持干净。</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 · 契约矩阵 -->
+    <section class="slide" data-kicker="04 / CONFORMANCE" data-title="13 个构造 × 4 个方言">
+      <div class="slide-body">
+        <div class="eyebrow">THE CONFORMANCE MATRIX</div>
+        <h2 class="slide-title">13 个构造，<em>4 个方言</em></h2>
+        <p class="slide-lead">基础构造不是文档表格，而是断言测试；每个方言都必须通过解析、Astnode、产出表登记。<strong>矩阵由 conformance 锁定</strong>。</p>
+        <table class="matrix" aria-label="方言基础构造能力矩阵">
+          <thead>
+            <tr><th>基础构造</th><th>Hive</th><th>StaSql</th><th>PgSQL</th><th>DB2</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="label">INSERT … SELECT</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+            <tr><td class="label">INSERT … VALUES</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+            <tr><td class="label">INSERT OVERWRITE</td><td>✓</td><td>✓</td><td class="na">—</td><td>✓</td></tr>
+            <tr><td class="label">DELETE … WHERE</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+            <tr><td class="label">UPDATE … SET</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+            <tr><td class="label">MERGE INTO … USING</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+            <tr><td class="label">CREATE TEMP TABLE AS SELECT</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+            <tr><td class="label">CREATE TABLE (cols)</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+            <tr><td class="label">SELECT … JOIN</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+            <tr><td class="label">GROUP BY / HAVING</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+            <tr><td class="label">UNION ALL</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+            <tr><td class="label">CASE WHEN</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+            <tr><td class="label">函数 + 窗口</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+          </tbody>
+        </table>
+        <div class="between" style="margin-top:8px">
+          <span class="tiny faint">✓ 已断言 · — 方言不支持（预期）</span>
+          <div class="chips">
+            <span class="chip accent">gen-check</span>
+            <span class="chip blue">version matrix</span>
+            <span class="chip success">no replace</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 · replace 边界 -->
+    <section class="slide" data-kicker="05 / REPLACE" data-title="本地 replace，发布即剥离">
+      <div class="slide-body">
+        <div class="eyebrow">DEV vs RELEASE</div>
+        <h2 class="slide-title">本地 replace，<em>发布即剥离</em></h2>
+        <p class="slide-lead">开发副本用 replace 做跨仓映射；tag 指向的 go.mod 必须干净。<span class="mono">go.work</span> 不能替代 replace（Go 1.24.4 实测）。</p>
+        <div class="cols-2 grow">
+          <div class="panel accent" style="display:flex;flex-direction:column">
+            <div class="between" style="margin-bottom:10px">
+              <h3 class="panel-title" style="margin:0">开发副本</h3>
+              <span class="chip accent">replace 存在</span>
+            </div>
+            <div class="code small"><span class="kw">require</span> github.com/livebug/unisql-parser v0.2.0
+
+<span class="kw">replace</span> github.com/livebug/unisql-parser =&gt; ../unisql-parser</div>
+            <p class="panel-desc" style="margin-top:12px">跨仓联调时把依赖指向同级目录；发布前必须剥离。</p>
+            <div class="callout" style="margin-top:auto">
+              <span class="mark">↳</span>
+              <span><strong>开发态</strong>：replace 指向本地目录，便于跨仓联调。</span>
+            </div>
+          </div>
+          <div class="panel blue" style="display:flex;flex-direction:column">
+            <div class="between" style="margin-bottom:10px">
+              <h3 class="panel-title" style="margin:0">发布 tag</h3>
+              <span class="chip blue">消费者视角</span>
+            </div>
+            <div class="code small"><span class="kw">require</span> github.com/livebug/unisql-parser v0.2.0
+
+<span class="com">// 没有 replace</span></div>
+            <p class="panel-desc" style="margin-top:12px">消费者只看到版本化成品包；源码耦合被彻底切断。</p>
+            <div class="callout" style="margin-top:auto">
+              <span class="mark">↳</span>
+              <span><strong>发布态</strong>：只保留 require，消费者看到的是版本。</span>
+            </div>
+          </div>
+        </div>
+        <div class="callout warn" style="margin-top:14px">
+          <span class="mark">↳</span>
+          <span><strong>实测教训</strong>：Go 1.24.4 下 <span class="mono">go.work</span> 的 <span class="mono">use</span> 抑制不了 require 版本的远程解析；跨仓本地映射只能写在 go.mod 的 replace，发布时剥离。</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 · 护栏 -->
+    <section class="slide" data-kicker="06 / GUARDRAILS" data-title="让失败可见，让语义可验">
+      <div class="slide-body">
+        <div class="eyebrow">DEFENSE IN DEPTH</div>
+        <h2 class="slide-title">让失败可见，<em>让语义可验</em></h2>
+        <p class="slide-lead">单条失败进入 Skipped 与诊断，不静默丢弃；缓存键带方言/元数据作用域；roundtrip 与 conformance 锁住语义。</p>
+        <div class="cols-2 grow">
+          <div class="card">
+            <span class="num">01</span>
+            <h3>失败可见</h3>
+            <p>解析失败的语句进入 Skipped 与诊断；不因一条坏 SQL 丢弃整个脚本。</p>
+            <div class="code small">Skipped: 1 · Diagnostics: 2</div>
+          </div>
+          <div class="card">
+            <span class="num">02</span>
+            <h3>缓存正确</h3>
+            <p>键包含内容哈希、方言、元数据作用域；跨方言不复用，元数据变了要失效。</p>
+            <div class="code small">key = hash + dialect + metadata</div>
+          </div>
+          <div class="card">
+            <span class="num">03</span>
+            <h3>语义保持</h3>
+            <p>SQL → AST → SQL′ → AST′，忽略位置键后严格相等；任何丢节点都会现形。</p>
+            <div class="code small">AST₁ == AST₂ (ignore @)</div>
+          </div>
+          <div class="card">
+            <span class="num">04</span>
+            <h3>契约一致</h3>
+            <p>conformance 锁住 13 构造矩阵、版本矩阵与消费者视角；tag 中不允许 replace。</p>
+            <div class="code small">make test · conformance · gen-check</div>
+          </div>
+        </div>
+        <div class="callout" style="margin-top:14px">
+          <span class="mark">↳</span>
+          <span><strong>错误不静默，缓存不越权，契约不漂移</strong>：这三件事决定了工具能否被信任。</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 · 职责边界 -->
+    <section class="slide" data-kicker="07 / BOUNDARIES" data-title="三条硬边界">
+      <div class="slide-body">
+        <div class="eyebrow">WHO OWNS WHAT</div>
+        <h2 class="slide-title">三条<em>硬边界</em></h2>
+        <p class="slide-lead">analyzer 不连库、不碰凭据、不执行 SQL；插件不写 SQL 语义；Java 桥只做 JDBC。<strong>边界清晰，才能独立演进</strong>。</p>
+        <div class="diagram">
+          <svg viewBox="0 0 1120 330" role="img" aria-label="open-dbclient、analyzer 与 Java 桥的职责边界">
+            <g>
+              <rect x="30" y="80" width="230" height="80" rx="16" class="svg-box blue"/>
+              <text x="145" y="112" text-anchor="middle" class="svg-title small">open-dbclient</text>
+              <text x="145" y="136" text-anchor="middle" class="svg-sub">VS Code 扩展（TS）</text>
+            </g>
+            <g>
+              <rect x="430" y="60" width="260" height="120" rx="18" class="svg-box fill-accent"/>
+              <text x="560" y="96" text-anchor="middle" class="svg-title">sql-analyzer</text>
+              <text x="560" y="120" text-anchor="middle" class="svg-sub">解析 / AST / 作用域</text>
+              <text x="560" y="142" text-anchor="middle" class="svg-sub">诊断 / 血缘 / 切分</text>
+              <text x="560" y="164" text-anchor="middle" class="svg-tiny">Go 语义引擎</text>
+            </g>
+            <g>
+              <rect x="850" y="70" width="220" height="80" rx="16" class="svg-box warm"/>
+              <text x="960" y="102" text-anchor="middle" class="svg-title small">Java 桥</text>
+              <text x="960" y="126" text-anchor="middle" class="svg-sub">JDBC / 连接池</text>
+            </g>
+            <g>
+              <rect x="850" y="220" width="220" height="60" rx="16" class="svg-box"/>
+              <text x="960" y="256" text-anchor="middle" class="svg-title small">数据库</text>
+            </g>
+            <path d="M260 110 L426 110" class="svg-line accent"/>
+            <path d="M145 80 C145 22 960 22 960 66" class="svg-line warm"/>
+            <path d="M960 150 L960 216" class="svg-line warm"/>
+            <text x="340" y="98" text-anchor="middle" class="svg-tiny">NDJSON</text>
+            <text x="600" y="16" text-anchor="middle" class="svg-tiny">JDBC</text>
+            <text x="560" y="236" text-anchor="middle" class="svg-tiny">不连库 · 不碰凭据 · 不执行 SQL</text>
+            <text x="145" y="190" text-anchor="middle" class="svg-tiny">不写 SQL 语义</text>
+            <text x="960" y="200" text-anchor="middle" class="svg-tiny">只做 JDBC</text>
+            <text x="560" y="310" text-anchor="middle" class="svg-tiny">执行路径不依赖 analyzer；analyzer 缺失时插件仍可执行 SQL</text>
+          </svg>
+        </div>
+        <div class="chips" style="margin-top:8px">
+          <span class="chip accent">Go：SQL 语义</span>
+          <span class="chip blue">TS：展示 / 连接 / 交互</span>
+          <span class="chip warm">Java：JDBC / 执行</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 · 路线图 -->
+    <section class="slide" data-kicker="08 / ROADMAP" data-title="下一步，不是更多代码">
+      <div class="slide-body">
+        <div class="eyebrow">WHAT COMES NEXT</div>
+        <h2 class="slide-title">下一步，<em>不是更多代码</em></h2>
+        <p class="slide-lead">把已有能力做深：语义模型、格式化、AI 外部后端、更多方言；把工程纪律保持下去。</p>
+        <div class="stat-row">
+          <div class="stat"><span class="num" data-count="11">11</span><span class="label">独立仓，各自版本与 CI</span></div>
+          <div class="stat"><span class="num" data-count="4">4</span><span class="label">方言，统一契约</span></div>
+          <div class="stat"><span class="num" data-count="13">13</span><span class="label">基础构造矩阵</span></div>
+          <div class="stat"><span class="num" data-count="0">0</span><span class="label">发布 tag 中的 replace</span></div>
+        </div>
+        <div class="cols-3" style="margin-top:18px">
+          <div class="card">
+            <span class="num">2025</span>
+            <h3>起步</h3>
+            <p>ANTLR4 + Go；Hive / StaSql 两条方言链跑通。</p>
+          </div>
+          <div class="card">
+            <span class="num">2026</span>
+            <h3>统一与拆分</h3>
+            <p>UniSqlAST、血缘、LSP、11 仓拆分、DB2 接入。</p>
+          </div>
+          <div class="card">
+            <span class="num">NEXT</span>
+            <h3>语义与生态</h3>
+            <p>SemanticModel、格式化、AI 外部后端、更多方言。</p>
+          </div>
+        </div>
+        <div class="quote" style="margin-top:26px">架构的终点，不是图，<br>而是让<span class="accent-text">变更变便宜</span>。</div>
+      </div>
+    </section>
+
+    <!-- 10 · 结尾 -->
+    <section class="slide closing" data-chrome="off" data-title="结尾：架构的终点，不是图">
+      <div class="closing-grid">
+        <div class="closing-copy">
+          <div class="cover-kicker"><span class="brand-dot"></span> END · DESIGN SERIES 04 / 04</div>
+          <h2 class="closing-title">架构的终点，<br>不是图，<br><span class="accent-text">而是让变更变便宜。</span></h2>
+          <p class="closing-desc">十一个仓，一个契约。把方言差异留在解析层，把统一语义交给上层，把工程纪律写进发布流程。</p>
+          <div class="chips">
+            <span class="chip accent">11 个仓</span>
+            <span class="chip blue">4 个方言</span>
+            <span class="chip">13 构造矩阵</span>
+            <span class="chip success">0 replace</span>
+          </div>
+          <div class="closing-actions">
+            <a class="btn primary" href="https://github.com/livebug/antlr4-sql-go" target="_blank" rel="noreferrer">GitHub 仓库 ↗</a>
+            <a class="btn" href="01-overview.html">回到第 1 场 ↺</a>
+            <a class="btn" href="/vpblogs/learn/UniSqlAST/">返回博客</a>
+          </div>
+        </div>
+        <div class="closing-series">
+          <div class="series-label">Design Series</div>
+          <a class="series-item" href="01-overview.html"><span class="series-num">01</span><span class="series-name">全景 · 统一语义底座</span><span class="series-arrow">→</span></a>
+          <a class="series-item" href="02-ast.html"><span class="series-num">02</span><span class="series-name">AST · 一棵树的野心</span><span class="series-arrow">→</span></a>
+          <a class="series-item" href="03-lineage.html"><span class="series-num">03</span><span class="series-name">血缘 · 让 SQL 有记忆</span><span class="series-arrow">→</span></a>
+          <a class="series-item active" href="04-engineering.html"><span class="series-num">04</span><span class="series-name">工程 · 11 个仓，1 个契约</span><span class="series-arrow">●</span></a>
+          <a class="series-item" href="./index.html"><span class="series-num">↩</span><span class="series-name">展台首页</span><span class="series-arrow">→</span></a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="progress"><span></span></div>
+  <nav class="deck-controls" aria-label="演示控制">
+    <button class="ctrl-btn" id="prevSlide" type="button" aria-label="上一页" title="上一页 (←)">←</button>
+    <button class="ctrl-btn primary" id="nextSlide" type="button" aria-label="下一页" title="下一页 (→)">→</button>
+    <span class="ctrl-counter" data-slide-counter>01 / 10</span>
+    <span class="ctrl-divider"></span>
+    <button class="ctrl-btn" id="overviewOpen" type="button" aria-label="页面总览" title="总览 (O)">O <span class="btn-label">总览</span></button>
+    <button class="ctrl-btn" id="toggleFullscreen" type="button" aria-label="全屏" title="全屏 (F)">F <span class="btn-label">全屏</span></button>
+    <button class="ctrl-btn" id="printDeck" type="button" aria-label="打印或导出 PDF" title="打印 / 导出 PDF (P)">P <span class="btn-label">打印</span></button>
+  </nav>
+
+  <div class="overview" id="overview" hidden>
+    <div class="overview-inner">
+      <div class="overview-head">
+        <div>
+          <h2>页面总览</h2>
+          <p>点击任意页面跳转 · Esc 关闭</p>
+        </div>
+        <button class="ctrl-btn" id="overviewClose" type="button">关闭</button>
+      </div>
+      <div class="overview-grid" id="overviewGrid"></div>
+    </div>
+  </div>
+
+  <script src="./assets/deck.js"></script>
+</body>
+</html>

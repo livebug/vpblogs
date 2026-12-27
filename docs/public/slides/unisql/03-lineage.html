@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>让 SQL 有记忆 · UniSqlAST 的血缘引擎</title>
+  <meta name="description" content="UniSqlAST 设计展台第 3 场：字段级血缘、作用域解析、跨脚本 DAG、增量缓存与影响分析。">
+  <link rel="stylesheet" href="./assets/deck.css">
+</head>
+<body data-deck="03 · 血缘" style="--accent:#34d399; --accent-2:#60a5fa; --accent-3:#c084fc;">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L9,4.5 L0,9 Z" fill="#94a3b8"/></marker>
+      <marker id="arrowAccent" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L9,4.5 L0,9 Z" style="fill:var(--accent)"/></marker>
+      <marker id="arrowBlue" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L9,4.5 L0,9 Z" style="fill:var(--accent-2)"/></marker>
+      <marker id="arrowWarm" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L9,4.5 L0,9 Z" style="fill:var(--warm)"/></marker>
+      <marker id="arrowDanger" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L9,4.5 L0,9 Z" style="fill:var(--danger)"/></marker>
+      <marker id="arrowPurple" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L9,4.5 L0,9 Z" style="fill:var(--accent-3)"/></marker>
+    </defs>
+  </svg>
+
+  <main class="deck" id="deck" aria-label="UniSqlAST 血缘设计演讲">
+
+    <!-- 01 · 封面 -->
+    <section class="slide cover" data-chrome="off" data-title="封面：让 SQL 有记忆">
+      <div class="cover-grid">
+        <div class="cover-copy">
+          <div class="cover-kicker"><span class="brand-dot"></span> UniSqlAST · Design Series 03 / 04</div>
+          <h1 class="cover-title gradient">让 SQL 有记忆</h1>
+          <p class="cover-sub">Lineage<br><strong>从字段到影响面</strong></p>
+          <p class="cover-desc">把每条 SQL 变成可追溯的图：<br>字段从哪来、表影响谁、改脚本会坏什么。</p>
+          <div class="cover-chips chips">
+            <span class="chip accent">116 字段级边</span>
+            <span class="chip blue">6 类关系</span>
+            <span class="chip">跨脚本 DAG</span>
+            <span class="chip warm">增量缓存</span>
+          </div>
+          <div class="cover-hint">← → 翻页 · O 总览 · F 全屏 · P 打印 / 导出 PDF</div>
+        </div>
+        <div class="cover-art">
+          <div class="cover-series">03 / 04</div>
+          <svg viewBox="0 0 560 720" role="img" aria-label="SQL 血缘图">
+            <defs>
+              <radialGradient id="coverGlow3" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#34d399" stop-opacity=".22"/>
+                <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <circle cx="280" cy="350" r="240" fill="url(#coverGlow3)"/>
+            <text x="280" y="34" text-anchor="middle" class="svg-tiny">COLUMN-LEVEL LINEAGE</text>
+
+            <g>
+              <rect x="170" y="66" width="220" height="50" rx="13" class="svg-box accent"/>
+              <text x="280" y="97" text-anchor="middle" class="svg-title small">ods.orders</text>
+            </g>
+            <g>
+              <rect x="372" y="190" width="166" height="50" rx="13" class="svg-box blue"/>
+              <text x="455" y="221" text-anchor="middle" class="svg-title small">ods.users</text>
+            </g>
+            <g>
+              <rect x="150" y="220" width="220" height="50" rx="13" class="svg-box blue"/>
+              <text x="260" y="251" text-anchor="middle" class="svg-title small">dwd.orders</text>
+            </g>
+            <g>
+              <rect x="170" y="380" width="220" height="50" rx="13" class="svg-box fill-accent"/>
+              <text x="280" y="411" text-anchor="middle" class="svg-title small">dws.orders_daily</text>
+            </g>
+            <g>
+              <rect x="170" y="536" width="220" height="50" rx="13" class="svg-box purple"/>
+              <text x="280" y="567" text-anchor="middle" class="svg-title small">ads.report</text>
+            </g>
+
+            <path d="M280 116 C280 160 260 180 260 216" class="svg-line accent"/>
+            <path d="M372 215 C340 215 320 235 300 240" class="svg-line blue"/>
+            <path d="M260 270 C260 320 280 340 280 376" class="svg-line accent"/>
+            <path d="M280 116 C380 140 430 300 390 380" class="svg-line warm dashed"/>
+            <path d="M280 430 L280 532" class="svg-line purple"/>
+            <circle cx="268" cy="168" r="3" class="svg-packet"/>
+            <circle cx="334" cy="228" r="3" class="svg-packet blue d2"/>
+            <circle cx="270" cy="326" r="3" class="svg-packet d3"/>
+            <circle cx="280" cy="482" r="3" class="svg-packet purple d4"/>
+
+            <text x="326" y="168" class="svg-tiny svg-label">direct</text>
+            <text x="326" y="224" class="svg-tiny svg-label">join</text>
+            <text x="326" y="316" class="svg-tiny svg-label">transform</text>
+            <text x="396" y="300" class="svg-tiny svg-label">filter</text>
+            <text x="326" y="480" class="svg-tiny svg-label">direct</text>
+            <text x="280" y="680" text-anchor="middle" class="svg-tiny">字段从哪来 · 表影响谁 · 改脚本会坏什么</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 · 三个问题 -->
+    <section class="slide" data-kicker="01 / QUESTIONS" data-title="血缘不是一张图，是三个问题">
+      <div class="slide-body">
+        <div class="eyebrow">WHAT LINEAGE ANSWERS</div>
+        <h2 class="slide-title">血缘不是一张图，<br>是<em>三个问题</em></h2>
+        <p class="slide-lead">把 SQL 变成可查询的图，最终是为了回答三类问题：<strong>字段从哪来、表影响谁、改脚本会坏什么</strong>。</p>
+        <div class="cols-2 wide-left grow">
+          <div class="rows">
+            <div class="step">
+              <span class="step-num">01</span>
+              <div><h4>这个字段从哪来？</h4><p>字段级血缘：源列 → 转换表达式 → 目标列；直接映射、聚合、窗口、条件各自标注。</p></div>
+            </div>
+            <div class="step">
+              <span class="step-num">02</span>
+              <div><h4>这张表影响谁？</h4><p>表级血缘：上游源表、下游目标表；从一张表出发，沿边查完整条链路。</p></div>
+            </div>
+            <div class="step">
+              <span class="step-num">03</span>
+              <div><h4>改这个脚本会坏什么？</h4><p>仓库级 DAG：按产出关系连边，做拓扑排序、循环检测与影响面分析。</p></div>
+            </div>
+            <div class="callout">
+              <span class="mark">↳</span>
+              <span><strong>血缘的产物不是图本身</strong>，而是“问题 → 答案”的查询能力。</span>
+            </div>
+          </div>
+          <div class="diagram">
+            <svg viewBox="0 0 520 400" role="img" aria-label="字段级血缘与上下游关系">
+              <text x="260" y="28" text-anchor="middle" class="svg-tiny">UPSTREAM → TARGET → DOWNSTREAM</text>
+              <g>
+                <rect x="20" y="50" width="150" height="50" rx="12" class="svg-box accent"/>
+                <text x="95" y="81" text-anchor="middle" class="svg-title small">ods.orders</text>
+              </g>
+              <g>
+                <rect x="20" y="160" width="150" height="50" rx="12" class="svg-box blue"/>
+                <text x="95" y="191" text-anchor="middle" class="svg-title small">ods.users</text>
+              </g>
+              <g>
+                <rect x="190" y="105" width="150" height="50" rx="12" class="svg-box blue"/>
+                <text x="265" y="136" text-anchor="middle" class="svg-title small">dwd.orders</text>
+              </g>
+              <g>
+                <rect x="190" y="250" width="150" height="50" rx="12" class="svg-box fill-accent"/>
+                <text x="265" y="281" text-anchor="middle" class="svg-title small">dws.orders_daily</text>
+              </g>
+              <g>
+                <rect x="190" y="340" width="150" height="44" rx="12" class="svg-box purple"/>
+                <text x="265" y="368" text-anchor="middle" class="svg-title small">ads.report</text>
+              </g>
+              <path d="M170 75 C185 75 195 95 210 108" class="svg-line accent"/>
+              <path d="M170 185 C185 185 195 155 210 140" class="svg-line blue"/>
+              <path d="M265 155 L265 246" class="svg-line accent"/>
+              <path d="M265 300 L265 336" class="svg-line purple"/>
+              <path d="M170 75 C260 110 330 220 340 250" class="svg-line warm dashed"/>
+              <circle cx="265" cy="275" r="78" fill="none" stroke="rgba(52,211,153,.28)" stroke-dasharray="4 6"/>
+              <text x="260" y="395" text-anchor="middle" class="svg-tiny">当前对象：dws.orders_daily</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · 六类边 -->
+    <section class="slide" data-kicker="02 / EDGE TYPES" data-title="六类边，才叫语义">
+      <div class="slide-body">
+        <div class="eyebrow">NOT ALL EDGES ARE EQUAL</div>
+        <h2 class="slide-title">六类边，<em>才叫语义</em></h2>
+        <p class="slide-lead">直接映射、表达式转换、过滤条件、JOIN 条件、分组键、窗口上下文，各自携带不同的语义。<strong>条件边与映射边必须分开记录</strong>。</p>
+        <div class="cols-3" style="gap:13px">
+          <div class="card">
+            <span class="num">DIRECT</span>
+            <h3>直接映射</h3>
+            <div class="code small">a.id → t.id</div>
+            <p>列值直接传递，不经过表达式。</p>
+          </div>
+          <div class="card">
+            <span class="num">TRANSFORM</span>
+            <h3>表达式转换</h3>
+            <div class="code small">SUM(a.amount) → t.total</div>
+            <p>聚合、算术、CASE、CAST 等转换。</p>
+          </div>
+          <div class="card">
+            <span class="num">FILTER</span>
+            <h3>过滤条件</h3>
+            <div class="code small">WHERE a.dt = '2026-12-27'</div>
+            <p>WHERE 中的列，表达“行被什么条件筛选”。</p>
+          </div>
+          <div class="card">
+            <span class="num">JOIN</span>
+            <h3>JOIN 条件</h3>
+            <div class="code small">ON a.uid = b.uid</div>
+            <p>连接条件中的列，表达“两表如何关联”。</p>
+          </div>
+          <div class="card">
+            <span class="num">GROUPBY</span>
+            <h3>分组键</h3>
+            <div class="code small">GROUP BY a.dept</div>
+            <p>聚合的上下文，决定每个目标值的分组粒度。</p>
+          </div>
+          <div class="card">
+            <span class="num">WINDOW</span>
+            <h3>窗口上下文</h3>
+            <div class="code small">OVER (PARTITION BY a.dept ORDER BY a.dt)</div>
+            <p>窗口函数的 PARTITION BY / ORDER BY 列。</p>
+          </div>
+        </div>
+        <div class="callout" style="margin-top:14px">
+          <span class="mark">↳</span>
+          <span><strong>条件边</strong>（filter / join）表达“两表如何关联”，不计入目标输出列；<strong>映射边</strong>（direct / transform / groupby / window）才回答“这个值从哪来”。</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 · Resolver -->
+    <section class="slide" data-kicker="03 / SCOPES" data-title="先理解作用域，再谈血缘">
+      <div class="slide-body">
+        <div class="eyebrow">RESOLVER: NAME → TABLE SCOPE</div>
+        <h2 class="slide-title">先理解作用域，<em>再谈血缘</em></h2>
+        <p class="slide-lead">CTE、派生表、别名、子查询、物理表——Resolver 先把每个名字落到正确的 <span class="mono">TableScope</span>，LineageBuilder 才能准确连边。</p>
+        <div class="diagram">
+          <svg viewBox="0 0 1120 340" role="img" aria-label="SQL 作用域嵌套结构">
+            <rect x="20" y="20" width="1080" height="300" rx="20" class="svg-box ghost"/>
+            <text x="40" y="46" class="svg-tiny">SCRIPT</text>
+            <rect x="60" y="58" width="1000" height="230" rx="18" class="svg-box ghost"/>
+            <text x="80" y="84" class="svg-tiny">STATEMENT</text>
+            <rect x="100" y="96" width="920" height="160" rx="16" class="svg-box accent"/>
+            <text x="120" y="124" class="svg-tiny">QUERY BLOCK</text>
+
+            <g>
+              <rect x="130" y="140" width="190" height="96" rx="14" class="svg-box accent"/>
+              <text x="225" y="170" text-anchor="middle" class="svg-title small">CTE</text>
+              <text x="225" y="194" text-anchor="middle" class="svg-mono">recent_orders</text>
+              <text x="225" y="216" text-anchor="middle" class="svg-tiny">kind = cte</text>
+            </g>
+            <g>
+              <rect x="340" y="140" width="190" height="96" rx="14" class="svg-box blue"/>
+              <text x="435" y="170" text-anchor="middle" class="svg-title small">Alias</text>
+              <text x="435" y="194" text-anchor="middle" class="svg-mono">o → ods.orders</text>
+              <text x="435" y="216" text-anchor="middle" class="svg-tiny">kind = physical</text>
+            </g>
+            <g>
+              <rect x="550" y="140" width="190" height="96" rx="14" class="svg-box blue"/>
+              <text x="645" y="170" text-anchor="middle" class="svg-title small">Alias</text>
+              <text x="645" y="194" text-anchor="middle" class="svg-mono">u → ods.users</text>
+              <text x="645" y="216" text-anchor="middle" class="svg-tiny">kind = physical</text>
+            </g>
+            <g>
+              <rect x="760" y="140" width="230" height="96" rx="14" class="svg-box purple"/>
+              <text x="875" y="170" text-anchor="middle" class="svg-title small">Derived</text>
+              <text x="875" y="194" text-anchor="middle" class="svg-mono">d → (SELECT …)</text>
+              <text x="875" y="216" text-anchor="middle" class="svg-tiny">kind = subquery</text>
+            </g>
+          </svg>
+        </div>
+        <div class="callout" style="margin-top:10px">
+          <span class="mark">↳</span>
+          <span><strong>作用域栈</strong>：同一名字在不同 QueryBlock 中可以指向不同表；Resolver 输出 TableScope / ResolvedColumn，LineageBuilder 只消费已解析的作用域。</span>
+        </div>
+        <div class="chips" style="margin-top:10px">
+          <span class="chip accent">CTE</span>
+          <span class="chip blue">派生表</span>
+          <span class="chip">别名</span>
+          <span class="chip warm">子查询</span>
+          <span class="chip">物理表</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 · LineageGraph -->
+    <section class="slide" data-kicker="04 / GRAPH MODEL" data-title="LineageGraph：三本账">
+      <div class="slide-body">
+        <div class="eyebrow">TABLES · EDGES · PRODUCED</div>
+        <h2 class="slide-title">LineageGraph：<em>三本账</em></h2>
+        <p class="slide-lead">图不是只有边：<span class="mono">Tables</span> 记表级关系，<span class="mono">Edges</span> 记字段级来源，<span class="mono">Produced</span> 记谁写出了这张表。跨脚本生产者判定依赖 <span class="mono">Produced</span>。</p>
+        <div class="cols-2 grow">
+          <div class="rows">
+            <div class="code"><span class="kw">type</span> LineageGraph <span class="kw">struct</span> {
+    Tables   []<span class="kw">*</span>TableLineage
+    Edges    []<span class="kw">*</span>ColumnLineage
+    Produced <span class="kw">map</span>[<span class="kw">string</span>]<span class="kw">bool</span>
+}
+
+<span class="kw">func</span> (g <span class="kw">*</span>LineageGraph) <span class="fn">AddOrphanTable</span>(t <span class="kw">string</span>)
+<span class="kw">func</span> (g <span class="kw">*</span>LineageGraph) <span class="fn">IsProduced</span>(t <span class="kw">string</span>) <span class="kw">bool</span></div>
+            <div class="chips">
+              <span class="chip accent">Tables</span>
+              <span class="chip blue">Edges</span>
+              <span class="chip warm">Produced</span>
+            </div>
+            <div class="callout">
+              <span class="mark">↳</span>
+              <span><strong>写出表必须登记</strong>：<span class="mono">CREATE TABLE</span>、<span class="mono">INSERT VALUES</span> 这类“没有来源列”的产出，也要用 <span class="mono">AddOrphanTable</span> 标记。</span>
+            </div>
+          </div>
+          <div class="rows">
+            <div class="panel accent">
+              <h3 class="panel-title">Tables · 表级关系</h3>
+              <p class="panel-desc">每张表的源表、目标表、列清单；用于上下游查询与表级报告。</p>
+            </div>
+            <div class="panel blue">
+              <h3 class="panel-title">Edges · 字段级来源</h3>
+              <p class="panel-desc">每条边带 source / target / type / transform / condition；支持 6 类关系。</p>
+            </div>
+            <div class="panel warm">
+              <h3 class="panel-title">Produced · 生产者</h3>
+              <p class="panel-desc">谁写出了这张表；跨脚本边判定、拓扑排序与影响分析的基础。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 · DAG -->
+    <section class="slide" data-kicker="05 / REPO DAG" data-title="跨脚本：把脚本连成 DAG">
+      <div class="slide-body">
+        <div class="eyebrow">FROM FILES TO A DAG</div>
+        <h2 class="slide-title">跨脚本：<em>把脚本连成 DAG</em></h2>
+        <p class="slide-lead">脚本 A 写出的表，脚本 B 读取；按产出关系连边，按拓扑序分析，用 Tarjan SCC 找环。<strong>生产者永远先于消费者</strong>。</p>
+        <div class="diagram">
+          <svg viewBox="0 0 1120 330" role="img" aria-label="跨脚本依赖 DAG">
+            <g>
+              <rect x="40" y="44" width="170" height="54" rx="13" class="svg-box accent"/>
+              <text x="125" y="75" text-anchor="middle" class="svg-title small">stg_orders.sql</text>
+            </g>
+            <g>
+              <rect x="40" y="196" width="170" height="54" rx="13" class="svg-box blue"/>
+              <text x="125" y="227" text-anchor="middle" class="svg-title small">dim_users.sql</text>
+            </g>
+            <g>
+              <rect x="300" y="120" width="170" height="54" rx="13" class="svg-box blue"/>
+              <text x="385" y="151" text-anchor="middle" class="svg-title small">dwd_orders.sql</text>
+            </g>
+            <g>
+              <rect x="560" y="120" width="200" height="54" rx="13" class="svg-box fill-accent"/>
+              <text x="660" y="151" text-anchor="middle" class="svg-title small">dws_orders_daily.sql</text>
+            </g>
+            <g>
+              <rect x="850" y="120" width="190" height="54" rx="13" class="svg-box purple"/>
+              <text x="945" y="151" text-anchor="middle" class="svg-title small">ads_report.sql</text>
+            </g>
+            <path d="M210 71 C260 71 290 100 330 118" class="svg-line accent"/>
+            <path d="M210 223 C260 223 290 190 330 178" class="svg-line blue"/>
+            <path d="M470 147 L556 147" class="svg-line"/>
+            <path d="M760 147 L846 147" class="svg-line"/>
+            <text x="125" y="32" text-anchor="middle" class="svg-tiny">1</text>
+            <text x="125" y="184" text-anchor="middle" class="svg-tiny">2</text>
+            <text x="385" y="104" text-anchor="middle" class="svg-tiny">3</text>
+            <text x="660" y="104" text-anchor="middle" class="svg-tiny">4</text>
+            <text x="945" y="104" text-anchor="middle" class="svg-tiny">5</text>
+
+            <rect x="600" y="220" width="480" height="86" rx="16" class="svg-box ghost"/>
+            <text x="840" y="250" text-anchor="middle" class="svg-title small">环检测</text>
+            <text x="840" y="274" text-anchor="middle" class="svg-sub">Tarjan SCC：保留全部节点，标记环成员</text>
+            <text x="840" y="294" text-anchor="middle" class="svg-tiny">Kahn 只返回拓扑序；环需要单独判定</text>
+            <text x="40" y="300" class="svg-tiny">拓扑序：生产者在前；输出顺序可直接用于批量报告</text>
+          </svg>
+        </div>
+        <div class="chips" style="margin-top:10px">
+          <span class="chip accent">拓扑排序</span>
+          <span class="chip blue">Tarjan SCC</span>
+          <span class="chip warm">生产者判定</span>
+          <span class="chip">按路径唯一 ID</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 · 缓存 -->
+    <section class="slide" data-kicker="06 / INCREMENTAL" data-title="增量：让第二次分析变快，但不偷懒">
+      <div class="slide-body">
+        <div class="eyebrow">CACHE WITH A SCOPE</div>
+        <h2 class="slide-title">增量：让第二次分析变快，<br>但<em>不偷懒</em></h2>
+        <p class="slide-lead">缓存键 = 内容哈希 + 方言 + 元数据作用域；命中跳过解析与血缘；未命中按 DAG 级联重算。<strong>键不完整，缓存就是错误的加速</strong>。</p>
+        <div class="cols-2 grow">
+          <div class="diagram">
+            <svg viewBox="0 0 520 380" role="img" aria-label="内容哈希与缓存命中流程">
+              <g>
+                <rect x="10" y="120" width="140" height="62" rx="14" class="svg-box"/>
+                <text x="80" y="148" text-anchor="middle" class="svg-title small">SQL 脚本</text>
+                <text x="80" y="168" text-anchor="middle" class="svg-tiny">内容 + 方言</text>
+              </g>
+              <g>
+                <rect x="200" y="100" width="160" height="102" rx="16" class="svg-box accent"/>
+                <text x="280" y="130" text-anchor="middle" class="svg-title small">缓存键</text>
+                <text x="280" y="152" text-anchor="middle" class="svg-tiny">content hash</text>
+                <text x="280" y="170" text-anchor="middle" class="svg-tiny">dialect</text>
+                <text x="280" y="188" text-anchor="middle" class="svg-tiny">metadata scope</text>
+              </g>
+              <g>
+                <rect x="404" y="34" width="104" height="58" rx="13" class="svg-box fill-accent"/>
+                <text x="456" y="58" text-anchor="middle" class="svg-title small">hit</text>
+                <text x="456" y="76" text-anchor="middle" class="svg-tiny">复用</text>
+              </g>
+              <g>
+                <rect x="404" y="238" width="104" height="58" rx="13" class="svg-box blue"/>
+                <text x="456" y="262" text-anchor="middle" class="svg-title small">miss</text>
+                <text x="456" y="280" text-anchor="middle" class="svg-tiny">重算</text>
+              </g>
+              <path d="M150 151 L196 151" class="svg-line"/>
+              <path d="M360 130 C382 110 390 78 404 64" class="svg-line accent"/>
+              <path d="M360 176 C382 200 390 232 404 252" class="svg-line blue"/>
+              <text x="456" y="324" text-anchor="middle" class="svg-tiny">miss → 解析 → 血缘 → 写回</text>
+              <text x="456" y="344" text-anchor="middle" class="svg-tiny">hit → 跳过 ④–⑦</text>
+              <text x="260" y="360" text-anchor="middle" class="svg-tiny">键必须包含“什么会改变结果”</text>
+            </svg>
+          </div>
+          <div class="rows">
+            <div class="step">
+              <span class="step-num">A</span>
+              <div><h4>内容哈希</h4><p>脚本内容变化才失效；同一内容重复运行直接命中。</p></div>
+            </div>
+            <div class="step">
+              <span class="step-num">B</span>
+              <div><h4>方言隔离</h4><p>同一段 SQL 在 Hive / PgSQL 下可能语义不同；缓存键必须带 dialect。</p></div>
+            </div>
+            <div class="step">
+              <span class="step-num">C</span>
+              <div><h4>元数据作用域</h4><p>列元数据变了，血缘可能变；缓存键要能感知元数据指纹。</p></div>
+            </div>
+            <div class="step">
+              <span class="step-num">D</span>
+              <div><h4>幂等与可重入</h4><p>二次运行不改变结果；无血缘表的成功脚本不能误判为失败。</p></div>
+            </div>
+            <div class="callout">
+              <span class="mark">↳</span>
+              <span><strong>缓存不是“结果缓存”</strong>，而是“语义缓存”：键不完整，越缓存越错。</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 · 报告 -->
+    <section class="slide" data-kicker="07 / OUTPUTS" data-title="图的终点，是可用的答案">
+      <div class="slide-body">
+        <div class="eyebrow">FROM GRAPH TO ANSWERS</div>
+        <h2 class="slide-title">图的终点，<em>是可用的答案</em></h2>
+        <p class="slide-lead">文本、JSON、Mermaid、OpenLineage、SQLite、人读视图，以及从目标表反查上游的溯源 SQL。<strong>同一张图，多种消费方式</strong>。</p>
+        <div class="diagram">
+          <svg viewBox="0 0 1120 300" role="img" aria-label="LineageGraph 的多种输出">
+            <g>
+              <rect x="410" y="18" width="300" height="66" rx="16" class="svg-box fill-accent"/>
+              <text x="560" y="48" text-anchor="middle" class="svg-title">LineageGraph</text>
+              <text x="560" y="70" text-anchor="middle" class="svg-tiny">Tables · Edges · Produced</text>
+            </g>
+            <g>
+              <rect x="75" y="146" width="150" height="64" rx="14" class="svg-box"/>
+              <text x="150" y="174" text-anchor="middle" class="svg-title small">Text</text>
+              <text x="150" y="194" text-anchor="middle" class="svg-tiny">人读摘要</text>
+            </g>
+            <g>
+              <rect x="239" y="146" width="150" height="64" rx="14" class="svg-box blue"/>
+              <text x="314" y="174" text-anchor="middle" class="svg-title small">JSON</text>
+              <text x="314" y="194" text-anchor="middle" class="svg-tiny">机器可读</text>
+            </g>
+            <g>
+              <rect x="403" y="146" width="150" height="64" rx="14" class="svg-box purple"/>
+              <text x="478" y="174" text-anchor="middle" class="svg-title small">Mermaid</text>
+              <text x="478" y="194" text-anchor="middle" class="svg-tiny">可视化</text>
+            </g>
+            <g>
+              <rect x="567" y="146" width="150" height="64" rx="14" class="svg-box warm"/>
+              <text x="642" y="174" text-anchor="middle" class="svg-title small">OpenLineage</text>
+              <text x="642" y="194" text-anchor="middle" class="svg-tiny">生态兼容</text>
+            </g>
+            <g>
+              <rect x="731" y="146" width="150" height="64" rx="14" class="svg-box"/>
+              <text x="806" y="174" text-anchor="middle" class="svg-title small">SQLite</text>
+              <text x="806" y="194" text-anchor="middle" class="svg-tiny">可查询存储</text>
+            </g>
+            <g>
+              <rect x="895" y="146" width="150" height="64" rx="14" class="svg-box accent"/>
+              <text x="970" y="174" text-anchor="middle" class="svg-title small">Trace SQL</text>
+              <text x="970" y="194" text-anchor="middle" class="svg-tiny">反查上游</text>
+            </g>
+            <path d="M560 84 L560 110" class="svg-line faint"/>
+            <path d="M150 110 L970 110" class="svg-line faint"/>
+            <path d="M150 110 L150 142" class="svg-line"/>
+            <path d="M314 110 L314 142" class="svg-line"/>
+            <path d="M478 110 L478 142" class="svg-line"/>
+            <path d="M642 110 L642 142" class="svg-line"/>
+            <path d="M806 110 L806 142" class="svg-line"/>
+            <path d="M970 110 L970 142" class="svg-line"/>
+            <text x="560" y="252" text-anchor="middle" class="svg-sub">报告 / 存储 / 查询 / 溯源，共享同一份图模型</text>
+            <text x="560" y="276" text-anchor="middle" class="svg-tiny">sql-analyzer --mode query --query upstream --table dws.orders_daily</text>
+          </svg>
+        </div>
+        <div class="chips" style="margin-top:8px">
+          <span class="chip accent">Text</span>
+          <span class="chip blue">JSON</span>
+          <span class="chip purple">Mermaid</span>
+          <span class="chip warm">OpenLineage</span>
+          <span class="chip">SQLite</span>
+          <span class="chip success">Trace SQL</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 09 · 影响分析 -->
+    <section class="slide" data-kicker="08 / IMPACT" data-title="影响分析：改一张表，会坏什么？">
+      <div class="slide-body">
+        <div class="eyebrow">BLAST RADIUS</div>
+        <h2 class="slide-title">影响分析：<em>改一张表，会坏什么？</em></h2>
+        <p class="slide-lead">从字段级边出发，向下游做影响面查询；支持 <span class="mono">upstream</span> / <span class="mono">downstream</span> / <span class="mono">trace</span> / <span class="mono">impact</span> 多种视角。</p>
+        <div class="diagram">
+          <svg viewBox="0 0 1120 330" role="img" aria-label="表变更的下游影响面">
+            <circle cx="560" cy="164" r="150" fill="none" stroke="rgba(251,191,36,.16)" stroke-dasharray="4 7"/>
+            <circle cx="560" cy="164" r="230" fill="none" stroke="rgba(251,191,36,.1)" stroke-dasharray="4 7"/>
+            <g>
+              <rect x="430" y="128" width="260" height="72" rx="18" class="svg-box fill-accent"/>
+              <text x="560" y="160" text-anchor="middle" class="svg-title">dws.orders_daily</text>
+              <text x="560" y="182" text-anchor="middle" class="svg-tiny">变更源</text>
+            </g>
+            <g>
+              <rect x="110" y="36" width="200" height="58" rx="14" class="svg-box warm"/>
+              <text x="210" y="70" text-anchor="middle" class="svg-title small">ads.report</text>
+            </g>
+            <g>
+              <rect x="810" y="36" width="200" height="58" rx="14" class="svg-box warm"/>
+              <text x="910" y="70" text-anchor="middle" class="svg-title small">ads.alert</text>
+            </g>
+            <g>
+              <rect x="110" y="238" width="200" height="58" rx="14" class="svg-box danger"/>
+              <text x="210" y="272" text-anchor="middle" class="svg-title small">bi.dashboard</text>
+            </g>
+            <g>
+              <rect x="810" y="238" width="200" height="58" rx="14" class="svg-box danger"/>
+              <text x="910" y="272" text-anchor="middle" class="svg-title small">ml.feature</text>
+            </g>
+            <path d="M430 150 C340 130 310 90 310 64" class="svg-line warm"/>
+            <path d="M690 150 C780 130 810 90 810 64" class="svg-line warm"/>
+            <path d="M430 180 C340 200 310 240 310 266" class="svg-line danger"/>
+            <path d="M690 180 C780 200 810 240 810 266" class="svg-line danger"/>
+            <text x="560" y="318" text-anchor="middle" class="svg-tiny">下游：表级 / 字段级 / 脚本级三层影响面</text>
+            <text x="560" y="26" text-anchor="middle" class="svg-tiny">BLAST RADIUS · 从变更源向外扩散</text>
+          </svg>
+        </div>
+        <div class="chips" style="margin-top:8px">
+          <span class="chip accent">upstream</span>
+          <span class="chip blue">downstream</span>
+          <span class="chip warm">trace</span>
+          <span class="chip danger">impact</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 · 语义模型 -->
+    <section class="slide" data-kicker="09 / SEMANTIC MODEL" data-title="从离线分析，到编辑器里的语义">
+      <div class="slide-body">
+        <div class="eyebrow">THE NEXT LAYER</div>
+        <h2 class="slide-title">从离线分析，到<em>编辑器里的语义</em></h2>
+        <p class="slide-lead">LSP 与 serve 共享同一套语义引擎；下一步是 token 级 <span class="mono">SemanticModel</span>：每个 token 有角色，每个标识符有符号，每个位置能双向定位。</p>
+        <div class="diagram">
+          <svg viewBox="0 0 1120 300" role="img" aria-label="SQL 令牌级语义模型">
+            <g>
+              <rect x="20" y="90" width="170" height="80" rx="14" class="svg-box"/>
+              <text x="105" y="122" text-anchor="middle" class="svg-title small">SQL 原文</text>
+              <text x="105" y="146" text-anchor="middle" class="svg-tiny">原始坐标</text>
+            </g>
+            <g>
+              <rect x="230" y="90" width="170" height="80" rx="14" class="svg-box accent"/>
+              <text x="315" y="122" text-anchor="middle" class="svg-title small">Token 流</text>
+              <text x="315" y="146" text-anchor="middle" class="svg-tiny">SourceSpan</text>
+            </g>
+            <g>
+              <rect x="440" y="90" width="170" height="80" rx="14" class="svg-box blue"/>
+              <text x="525" y="122" text-anchor="middle" class="svg-title small">AST</text>
+              <text x="525" y="146" text-anchor="middle" class="svg-tiny">Astdict / Astnode</text>
+            </g>
+            <g>
+              <rect x="650" y="90" width="200" height="80" rx="14" class="svg-box fill-accent"/>
+              <text x="750" y="122" text-anchor="middle" class="svg-title small">SemanticModel</text>
+              <text x="750" y="146" text-anchor="middle" class="svg-tiny">Symbol / Reference / Scope</text>
+            </g>
+            <g>
+              <rect x="890" y="70" width="200" height="54" rx="13" class="svg-box purple"/>
+              <text x="990" y="102" text-anchor="middle" class="svg-title small">LSP</text>
+            </g>
+            <g>
+              <rect x="890" y="142" width="200" height="54" rx="13" class="svg-box purple"/>
+              <text x="990" y="174" text-anchor="middle" class="svg-title small">CLI / serve</text>
+            </g>
+            <path d="M190 130 L226 130" class="svg-line"/>
+            <path d="M400 130 L436 130" class="svg-line"/>
+            <path d="M610 130 L646 130" class="svg-line"/>
+            <path d="M850 115 C870 115 875 96 886 96" class="svg-line purple"/>
+            <path d="M850 145 C870 145 875 168 886 168" class="svg-line purple"/>
+            <text x="315" y="220" text-anchor="middle" class="svg-tiny">所有通道、注释、空白都被覆盖</text>
+            <text x="750" y="220" text-anchor="middle" class="svg-tiny">hover · definition · references · rename · semanticTokens</text>
+            <rect x="230" y="250" width="860" height="34" rx="17" class="svg-box ghost"/>
+            <text x="660" y="272" text-anchor="middle" class="svg-tiny">P0 已实现：token 流 + 等长预处理；下一步：Symbol / Reference / Scope 全量绑定</text>
+          </svg>
+        </div>
+        <div class="chips" style="margin-top:8px">
+          <span class="chip accent">hover</span>
+          <span class="chip blue">definition</span>
+          <span class="chip">references</span>
+          <span class="chip">rename</span>
+          <span class="chip warm">semanticTokens</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 · 结尾 -->
+    <section class="slide closing" data-chrome="off" data-title="结尾：血缘的价值，不在图有多美">
+      <div class="closing-grid">
+        <div class="closing-copy">
+          <div class="cover-kicker"><span class="brand-dot"></span> END · DESIGN SERIES 03 / 04</div>
+          <h2 class="closing-title">血缘的价值，<br><span class="accent-text">不在图有多美，<br>而在问题能被回答。</span></h2>
+          <p class="closing-desc">下一场，我们离开单条 SQL，去看十一个仓如何把架构约束变成发布纪律。</p>
+          <div class="chips">
+            <span class="chip accent">字段级</span>
+            <span class="chip blue">跨脚本</span>
+            <span class="chip">增量缓存</span>
+            <span class="chip warm">影响分析</span>
+          </div>
+          <div class="closing-actions">
+            <a class="btn primary" href="https://github.com/livebug/antlr4-sql-go" target="_blank" rel="noreferrer">GitHub 仓库 ↗</a>
+            <a class="btn" href="04-engineering.html">下一场：11 个仓，1 个契约 →</a>
+            <a class="btn" href="/vpblogs/learn/UniSqlAST/">返回博客</a>
+          </div>
+        </div>
+        <div class="closing-series">
+          <div class="series-label">Design Series</div>
+          <a class="series-item" href="01-overview.html"><span class="series-num">01</span><span class="series-name">全景 · 统一语义底座</span><span class="series-arrow">→</span></a>
+          <a class="series-item" href="02-ast.html"><span class="series-num">02</span><span class="series-name">AST · 一棵树的野心</span><span class="series-arrow">→</span></a>
+          <a class="series-item active" href="03-lineage.html"><span class="series-num">03</span><span class="series-name">血缘 · 让 SQL 有记忆</span><span class="series-arrow">●</span></a>
+          <a class="series-item" href="04-engineering.html"><span class="series-num">04</span><span class="series-name">工程 · 11 个仓，1 个契约</span><span class="series-arrow">→</span></a>
+          <a class="series-item" href="./index.html"><span class="series-num">↩</span><span class="series-name">展台首页</span><span class="series-arrow">→</span></a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="progress"><span></span></div>
+  <nav class="deck-controls" aria-label="演示控制">
+    <button class="ctrl-btn" id="prevSlide" type="button" aria-label="上一页" title="上一页 (←)">←</button>
+    <button class="ctrl-btn primary" id="nextSlide" type="button" aria-label="下一页" title="下一页 (→)">→</button>
+    <span class="ctrl-counter" data-slide-counter>01 / 11</span>
+    <span class="ctrl-divider"></span>
+    <button class="ctrl-btn" id="overviewOpen" type="button" aria-label="页面总览" title="总览 (O)">O <span class="btn-label">总览</span></button>
+    <button class="ctrl-btn" id="toggleFullscreen" type="button" aria-label="全屏" title="全屏 (F)">F <span class="btn-label">全屏</span></button>
+    <button class="ctrl-btn" id="printDeck" type="button" aria-label="打印或导出 PDF" title="打印 / 导出 PDF (P)">P <span class="btn-label">打印</span></button>
+  </nav>
+
+  <div class="overview" id="overview" hidden>
+    <div class="overview-inner">
+      <div class="overview-head">
+        <div>
+          <h2>页面总览</h2>
+          <p>点击任意页面跳转 · Esc 关闭</p>
+        </div>
+        <button class="ctrl-btn" id="overviewClose" type="button">关闭</button>
+      </div>
+      <div class="overview-grid" id="overviewGrid"></div>
+    </div>
+  </div>
+
+  <script src="./assets/deck.js"></script>
+</body>
+</html>
