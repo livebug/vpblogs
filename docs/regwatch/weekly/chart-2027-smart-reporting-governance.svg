@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="580" viewBox="0 0 880 580" role="img" style="max-width:100%;height:auto">
+<rect x="0" y="0" width="880" height="580" fill="#ffffff" />
+<text x="24" y="38" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="20" font-weight="700" fill="#1f2328" text-anchor="start">监管报送治理架构：一把手工程、三道防线、责任到人</text>
+<text x="24" y="64" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13" font-weight="400" fill="#57606a" text-anchor="start">决策层—管理层—执行层—监督层；谁生产、谁负责，谁报送、谁负责</text>
+<line x1="24" y1="80" x2="856" y2="80" stroke="#e6e8eb" stroke-width="1.2" />
+<rect x="280" y="100" width="320" height="56" fill="#ebf8ff" stroke="#cbd5e0" stroke-width="1" rx="6"/>
+<text x="440" y="123" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13.5" font-weight="700" fill="#1f2328" text-anchor="middle">董事会/高管层</text>
+<text x="440" y="143" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="10.5" font-weight="400" fill="#57606a" text-anchor="middle">战略、资源、问责</text>
+<rect x="280" y="176" width="320" height="56" fill="#edf2f7" stroke="#cbd5e0" stroke-width="1" rx="6"/>
+<text x="440" y="199" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13.5" font-weight="700" fill="#1f2328" text-anchor="middle">监管报送委员会/数据治理委员会</text>
+<text x="440" y="219" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="10.5" font-weight="400" fill="#57606a" text-anchor="middle">跨条线决策、口径裁决、优先级</text>
+<rect x="280" y="252" width="320" height="56" fill="#f0fff4" stroke="#cbd5e0" stroke-width="1" rx="6"/>
+<text x="440" y="275" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13.5" font-weight="700" fill="#1f2328" text-anchor="middle">监管报送 PMO</text>
+<text x="440" y="295" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="10.5" font-weight="400" fill="#57606a" text-anchor="middle">日历、任务、质量、问题闭环</text>
+<line x1="440" y1="156" x2="440" y2="174" stroke="#718096" stroke-width="1.4" />
+<polygon points="440,174 436,166 444,166" fill="#718096"/>
+<line x1="440" y1="232" x2="440" y2="250" stroke="#718096" stroke-width="1.4" />
+<polygon points="440,250 436,242 444,242" fill="#718096"/>
+<rect x="24" y="100" width="180" height="208" fill="#fff5f5" stroke="#cbd5e0" stroke-width="1" rx="6"/>
+<text x="114" y="128" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13.5" font-weight="700" fill="#c53030" text-anchor="middle">治理保障</text>
+<text x="114" y="164" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="400" fill="#2d3748" text-anchor="middle">• 考核问责</text>
+<text x="114" y="194" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="400" fill="#2d3748" text-anchor="middle">• 预算投入</text>
+<text x="114" y="224" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="400" fill="#2d3748" text-anchor="middle">• 人才队伍</text>
+<text x="114" y="254" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="400" fill="#2d3748" text-anchor="middle">• 变革管理</text>
+<rect x="676" y="100" width="180" height="208" fill="#faf5ff" stroke="#cbd5e0" stroke-width="1" rx="6"/>
+<text x="766" y="128" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13.5" font-weight="700" fill="#805ad5" text-anchor="middle">监管协同</text>
+<text x="766" y="164" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="400" fill="#2d3748" text-anchor="middle">• 监管沟通</text>
+<text x="766" y="194" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="400" fill="#2d3748" text-anchor="middle">• 检查应对</text>
+<text x="766" y="224" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="400" fill="#2d3748" text-anchor="middle">• 整改闭环</text>
+<text x="766" y="254" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="400" fill="#2d3748" text-anchor="middle">• 监管知识库</text>
+<rect x="24" y="326" width="198" height="78" fill="#ffffff" stroke="#cbd5e0" stroke-width="1" rx="6"/>
+<text x="123" y="354" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">数据 Owner</text>
+<text x="123" y="378" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" font-weight="400" fill="#57606a" text-anchor="middle">标准/质量/资产</text>
+<rect x="236" y="326" width="198" height="78" fill="#ffffff" stroke="#cbd5e0" stroke-width="1" rx="6"/>
+<text x="335" y="354" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">指标 Owner</text>
+<text x="335" y="378" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" font-weight="400" fill="#57606a" text-anchor="middle">定义/口径/计算</text>
+<rect x="448" y="326" width="198" height="78" fill="#ffffff" stroke="#cbd5e0" stroke-width="1" rx="6"/>
+<text x="547" y="354" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">报表 Owner</text>
+<text x="547" y="378" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" font-weight="400" fill="#57606a" text-anchor="middle">模板/报送/回执</text>
+<rect x="660" y="326" width="198" height="78" fill="#ffffff" stroke="#cbd5e0" stroke-width="1" rx="6"/>
+<text x="759" y="354" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13" font-weight="700" fill="#1f2328" text-anchor="middle">业务/科技/合规</text>
+<text x="759" y="378" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" font-weight="400" fill="#57606a" text-anchor="middle">源头/平台/制度</text>
+<line x1="440" y1="308" x2="440" y2="324" stroke="#718096" stroke-width="1.4" />
+<polygon points="440,324 436,316 444,316" fill="#718096"/>
+<rect x="24" y="432" width="260" height="76" fill="#f7fafc" stroke="#cbd5e0" stroke-width="1" rx="6"/>
+<text x="154" y="458" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#2b6cb0" text-anchor="middle">第一道防线</text>
+<text x="154" y="480" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="600" fill="#1f2328" text-anchor="middle">业务部门</text>
+<text x="154" y="498" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="10.5" font-weight="400" fill="#57606a" text-anchor="middle">源头数据/业务合规</text>
+<rect x="310" y="432" width="260" height="76" fill="#f7fafc" stroke="#cbd5e0" stroke-width="1" rx="6"/>
+<text x="440" y="458" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#2b6cb0" text-anchor="middle">第二道防线</text>
+<text x="440" y="480" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="600" fill="#1f2328" text-anchor="middle">合规/风险/数据治理</text>
+<text x="440" y="498" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="10.5" font-weight="400" fill="#57606a" text-anchor="middle">制度/口径/检查/问责</text>
+<rect x="596" y="432" width="260" height="76" fill="#f7fafc" stroke="#cbd5e0" stroke-width="1" rx="6"/>
+<text x="726" y="458" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#2b6cb0" text-anchor="middle">第三道防线</text>
+<text x="726" y="480" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="600" fill="#1f2328" text-anchor="middle">审计</text>
+<text x="726" y="498" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="10.5" font-weight="400" fill="#57606a" text-anchor="middle">独立监督/整改跟踪</text>
+<text x="24" y="548" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" font-weight="400" fill="#57606a" text-anchor="start">注：三道防线不是三张皮。第一道防线对源头数据负责，第二道防线对制度/口径/检查负责，第三道防线对独立监督负责。</text>
+</svg>

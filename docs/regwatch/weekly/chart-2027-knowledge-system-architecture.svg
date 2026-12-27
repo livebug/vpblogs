@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="620" viewBox="0 0 880 620" role="img" style="max-width:100%;height:auto">
+<rect x="0" y="0" width="880" height="620" fill="#ffffff" />
+<text x="24" y="38" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="20" font-weight="700" fill="#1f2328" text-anchor="start">监管报送知识库系统架构</text>
+<text x="24" y="64" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13" font-weight="400" fill="#57606a" text-anchor="start">采集—解析—建模—存储—服务—应用—治理；先结构化，再图谱，再 AI</text>
+<line x1="24" y1="80" x2="856" y2="80" stroke="#e6e8eb" stroke-width="1.2" />
+<rect x="24" y="100" width="832" height="58" fill="#edf2f7" stroke="#e2e8f0" stroke-width="1" rx="6"/>
+<rect x="24" y="100" width="150" height="58" fill="#4a5568" rx="4"/>
+<text x="99" y="135" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">采集层</text>
+<text x="192" y="135" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="400" fill="#1f2328" text-anchor="start">文档/Excel/脚本/数据库/API/日志</text>
+<rect x="24" y="168" width="832" height="58" fill="#ebf8ff" stroke="#e2e8f0" stroke-width="1" rx="6"/>
+<rect x="24" y="168" width="150" height="58" fill="#2b6cb0" rx="4"/>
+<text x="99" y="203" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">解析层</text>
+<text x="192" y="203" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="400" fill="#1f2328" text-anchor="start">Excel/Word/PDF/OCR/SQL Parser/表格理解</text>
+<rect x="24" y="236" width="832" height="58" fill="#faf5ff" stroke="#e2e8f0" stroke-width="1" rx="6"/>
+<rect x="24" y="236" width="150" height="58" fill="#805ad5" rx="4"/>
+<text x="99" y="271" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">知识建模层</text>
+<text x="192" y="271" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="400" fill="#1f2328" text-anchor="start">实体/关系/标签/本体/版本</text>
+<rect x="24" y="304" width="832" height="58" fill="#f0fff4" stroke="#e2e8f0" stroke-width="1" rx="6"/>
+<rect x="24" y="304" width="150" height="58" fill="#2f855a" rx="4"/>
+<text x="99" y="339" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">存储层</text>
+<text x="192" y="339" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="400" fill="#1f2328" text-anchor="start">关系库/图库/向量库/对象存储</text>
+<rect x="24" y="372" width="832" height="58" fill="#fffaf0" stroke="#e2e8f0" stroke-width="1" rx="6"/>
+<rect x="24" y="372" width="150" height="58" fill="#dd6b20" rx="4"/>
+<text x="99" y="407" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">服务层</text>
+<text x="192" y="407" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="400" fill="#1f2328" text-anchor="start">搜索/问答/API/权限/血缘/影响分析</text>
+<rect x="24" y="440" width="832" height="58" fill="#fff5f5" stroke="#e2e8f0" stroke-width="1" rx="6"/>
+<rect x="24" y="440" width="150" height="58" fill="#c53030" rx="4"/>
+<text x="99" y="475" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">应用层</text>
+<text x="192" y="475" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="400" fill="#1f2328" text-anchor="start">知识门户/业务视图/技术视图/规则/审计</text>
+<rect x="24" y="508" width="832" height="58" fill="#edf2f7" stroke="#e2e8f0" stroke-width="1" rx="6"/>
+<rect x="24" y="508" width="150" height="58" fill="#4a5568" rx="4"/>
+<text x="99" y="543" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13.5" font-weight="700" fill="#ffffff" text-anchor="middle">治理层</text>
+<text x="192" y="543" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="400" fill="#1f2328" text-anchor="start">版本/审核/质量/安全/运营</text>
+<text x="24" y="592" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" font-weight="400" fill="#57606a" text-anchor="start">设计原则：知识卡片化、关系图谱化、服务 API 化、治理闭环化；AI 只做辅助，不替代审核与责任。</text>
+</svg>

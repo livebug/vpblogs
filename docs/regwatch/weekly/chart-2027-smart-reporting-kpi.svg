@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="500" viewBox="0 0 880 500" role="img" style="max-width:100%;height:auto">
+<rect x="0" y="0" width="880" height="500" fill="#ffffff" />
+<text x="24" y="38" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="20" font-weight="700" fill="#1f2328" text-anchor="start">2027 年监管报送 KPI 仪表盘</text>
+<text x="24" y="64" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13" font-weight="400" fill="#57606a" text-anchor="start">目标值需以 2026 年基线校准；从“报得准”到“报得快、说得清、管得住”</text>
+<line x1="24" y1="80" x2="856" y2="80" stroke="#e6e8eb" stroke-width="1.2" />
+<rect x="24" y="100" width="198" height="100" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" rx="6"/>
+<rect x="24" y="100" width="5" height="100" fill="#2b6cb0" rx="2"/>
+<text x="42" y="148" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="26" font-weight="700" fill="#2b6cb0" text-anchor="start">100%</text>
+<text x="42" y="172" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="400" fill="#2d3748" text-anchor="start">报送及时率</text>
+<rect x="236" y="100" width="198" height="100" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" rx="6"/>
+<rect x="236" y="100" width="5" height="100" fill="#2b6cb0" rx="2"/>
+<text x="254" y="148" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="26" font-weight="700" fill="#2b6cb0" text-anchor="start">≥99.5%</text>
+<text x="254" y="172" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="400" fill="#2d3748" text-anchor="start">数据准确率</text>
+<rect x="448" y="100" width="198" height="100" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" rx="6"/>
+<rect x="448" y="100" width="5" height="100" fill="#2b6cb0" rx="2"/>
+<text x="466" y="148" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="26" font-weight="700" fill="#2b6cb0" text-anchor="start">≥99%</text>
+<text x="466" y="172" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="400" fill="#2d3748" text-anchor="start">跨表一致率</text>
+<rect x="660" y="100" width="198" height="100" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" rx="6"/>
+<rect x="660" y="100" width="5" height="100" fill="#2b6cb0" rx="2"/>
+<text x="678" y="148" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="26" font-weight="700" fill="#2b6cb0" text-anchor="start">≥95%</text>
+<text x="678" y="172" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="400" fill="#2d3748" text-anchor="start">一次通过率</text>
+<rect x="24" y="218" width="198" height="100" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" rx="6"/>
+<rect x="24" y="218" width="5" height="100" fill="#2f855a" rx="2"/>
+<text x="42" y="266" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="26" font-weight="700" fill="#2f855a" text-anchor="start">≥80%</text>
+<text x="42" y="290" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="400" fill="#2d3748" text-anchor="start">自动取数率</text>
+<rect x="236" y="218" width="198" height="100" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" rx="6"/>
+<rect x="236" y="218" width="5" height="100" fill="#2f855a" rx="2"/>
+<text x="254" y="266" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="26" font-weight="700" fill="#2f855a" text-anchor="start">100%</text>
+<text x="254" y="290" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="400" fill="#2d3748" text-anchor="start">关键指标血缘</text>
+<rect x="448" y="218" width="198" height="100" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" rx="6"/>
+<rect x="448" y="218" width="5" height="100" fill="#2f855a" rx="2"/>
+<text x="466" y="266" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="26" font-weight="700" fill="#2f855a" text-anchor="start">≥95%</text>
+<text x="466" y="290" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="400" fill="#2d3748" text-anchor="start">质量问题闭环</text>
+<rect x="660" y="218" width="198" height="100" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" rx="6"/>
+<rect x="660" y="218" width="5" height="100" fill="#2f855a" rx="2"/>
+<text x="678" y="266" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="26" font-weight="700" fill="#2f855a" text-anchor="start">-50%</text>
+<text x="678" y="290" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="400" fill="#2d3748" text-anchor="start">问询响应时间</text>
+<rect x="24" y="336" width="198" height="100" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" rx="6"/>
+<rect x="24" y="336" width="5" height="100" fill="#c53030" rx="2"/>
+<text x="42" y="384" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="26" font-weight="700" fill="#c53030" text-anchor="start">0</text>
+<text x="42" y="408" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="400" fill="#2d3748" text-anchor="start">报送类处罚/通报</text>
+<rect x="236" y="336" width="198" height="100" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" rx="6"/>
+<rect x="236" y="336" width="5" height="100" fill="#805ad5" rx="2"/>
+<text x="254" y="384" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="26" font-weight="700" fill="#805ad5" text-anchor="start">≥50%</text>
+<text x="254" y="408" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="400" fill="#2d3748" text-anchor="start">AI 辅助场景覆盖</text>
+<rect x="448" y="336" width="198" height="100" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" rx="6"/>
+<rect x="448" y="336" width="5" height="100" fill="#805ad5" rx="2"/>
+<text x="466" y="384" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="26" font-weight="700" fill="#805ad5" text-anchor="start">≥60%</text>
+<text x="466" y="408" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="400" fill="#2d3748" text-anchor="start">AI 建议采纳率</text>
+<rect x="660" y="336" width="198" height="100" fill="#ffffff" stroke="#e2e8f0" stroke-width="1" rx="6"/>
+<rect x="660" y="336" width="5" height="100" fill="#805ad5" rx="2"/>
+<text x="678" y="384" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="26" font-weight="700" fill="#805ad5" text-anchor="start">≤20%</text>
+<text x="678" y="408" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="400" fill="#2d3748" text-anchor="start">人工干预率</text>
+<text x="24" y="466" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="10.5" font-weight="400" fill="#8b949e" text-anchor="start">注：KPI 为建议目标，需以机构 2026 年基线校准；报送类处罚/通报“零新增”是底线目标。</text>
+</svg>

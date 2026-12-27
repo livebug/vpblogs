@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="500" viewBox="0 0 880 500" role="img" style="max-width:100%;height:auto">
+<rect x="0" y="0" width="880" height="500" fill="#ffffff" />
+<text x="24" y="38" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="20" font-weight="700" fill="#1f2328" text-anchor="start">知识图谱：从制度条款到脚本数据源的一条链</text>
+<text x="24" y="64" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13" font-weight="400" fill="#57606a" text-anchor="start">业务看“为什么/怎么算”，科技看“从哪来/在哪算/怎么校验”</text>
+<line x1="24" y1="80" x2="856" y2="80" stroke="#e6e8eb" stroke-width="1.2" />
+<rect x="100" y="110" width="280" height="60" fill="#f7fafc" stroke="#cbd5e0" stroke-width="1" rx="6"/>
+<text x="240" y="146" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="15" font-weight="700" fill="#1f2328" text-anchor="middle">制度/条款</text>
+<rect x="500" y="110" width="280" height="60" fill="#f0fff4" stroke="#cbd5e0" stroke-width="1" rx="6"/>
+<text x="640" y="146" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="15" font-weight="700" fill="#1f2328" text-anchor="middle">口径</text>
+<line x1="382" y1="140" x2="498" y2="140" stroke="#718096" stroke-width="1.4" />
+<polygon points="498,140 490,136 490,144" fill="#718096"/>
+<line x1="640" y1="172" x2="240" y2="188" stroke="#718096" stroke-width="1.4" />
+<polygon points="240,188 248,184 248,192" fill="#718096"/>
+<rect x="100" y="190" width="280" height="60" fill="#f7fafc" stroke="#cbd5e0" stroke-width="1" rx="6"/>
+<text x="240" y="226" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="15" font-weight="700" fill="#1f2328" text-anchor="middle">指标</text>
+<rect x="500" y="190" width="280" height="60" fill="#f0fff4" stroke="#cbd5e0" stroke-width="1" rx="6"/>
+<text x="640" y="226" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="15" font-weight="700" fill="#1f2328" text-anchor="middle">报表</text>
+<line x1="382" y1="220" x2="498" y2="220" stroke="#718096" stroke-width="1.4" />
+<polygon points="498,220 490,216 490,224" fill="#718096"/>
+<line x1="640" y1="252" x2="240" y2="268" stroke="#718096" stroke-width="1.4" />
+<polygon points="240,268 248,264 248,272" fill="#718096"/>
+<rect x="100" y="270" width="280" height="60" fill="#f7fafc" stroke="#cbd5e0" stroke-width="1" rx="6"/>
+<text x="240" y="306" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="15" font-weight="700" fill="#1f2328" text-anchor="middle">字段</text>
+<rect x="500" y="270" width="280" height="60" fill="#f0fff4" stroke="#cbd5e0" stroke-width="1" rx="6"/>
+<text x="640" y="306" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="15" font-weight="700" fill="#1f2328" text-anchor="middle">脚本</text>
+<line x1="382" y1="300" x2="498" y2="300" stroke="#718096" stroke-width="1.4" />
+<polygon points="498,300 490,296 490,304" fill="#718096"/>
+<line x1="640" y1="332" x2="240" y2="348" stroke="#718096" stroke-width="1.4" />
+<polygon points="240,348 248,344 248,352" fill="#718096"/>
+<rect x="100" y="350" width="280" height="60" fill="#f7fafc" stroke="#cbd5e0" stroke-width="1" rx="6"/>
+<text x="240" y="386" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="15" font-weight="700" fill="#1f2328" text-anchor="middle">数据源</text>
+<rect x="500" y="350" width="280" height="60" fill="#f0fff4" stroke="#cbd5e0" stroke-width="1" rx="6"/>
+<text x="640" y="386" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="15" font-weight="700" fill="#1f2328" text-anchor="middle">系统</text>
+<line x1="382" y1="380" x2="498" y2="380" stroke="#718096" stroke-width="1.4" />
+<polygon points="498,380 490,376 490,384" fill="#718096"/>
+<rect x="24" y="110" width="62" height="300" fill="#edf2f7" stroke="#cbd5e0" stroke-width="1" rx="6"/>
+<text x="55" y="260" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" font-weight="700" fill="#4a5568" text-anchor="middle">责任人/版本/证据</text>
+<rect x="800" y="110" width="56" height="300" fill="#faf5ff" stroke="#cbd5e0" stroke-width="1" rx="6"/>
+<text x="828" y="260" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" font-weight="700" fill="#805ad5" text-anchor="middle">案例/罚单</text>
+<text x="24" y="452" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" font-weight="400" fill="#57606a" text-anchor="start">每个知识单元都带：制度依据、口径定义、计算公式、数据来源、关联报表/字段、关联脚本、责任人、版本、生效日期、案例/罚单。</text>
+<text x="24" y="478" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" font-weight="400" fill="#57606a" text-anchor="start">一数一源、一指标一口径、一脚本一责任人、一制度一版本。</text>
+</svg>

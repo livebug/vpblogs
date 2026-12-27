@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="580" viewBox="0 0 880 580" role="img" style="max-width:100%;height:auto">
+<rect x="0" y="0" width="880" height="580" fill="#ffffff" />
+<text x="24" y="38" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="20" font-weight="700" fill="#1f2328" text-anchor="start">2027 智慧监管报送系统：五层目标架构</text>
+<text x="24" y="64" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13" font-weight="400" fill="#57606a" text-anchor="start">以统一监管数据集市为底座，一表通/EAST/1104 同源；AI 辅助、人工负责</text>
+<line x1="24" y1="80" x2="856" y2="80" stroke="#e6e8eb" stroke-width="1"/>
+<rect x="24" y="100" width="832" height="70" fill="#edf2f7" stroke="#e2e8f0" stroke-width="1" rx="6"/>
+<rect x="24" y="100" width="150" height="70" fill="#4a5568" rx="4"/>
+<text x="99" y="140" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">监管要求层</text>
+<text x="192" y="128" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="400" fill="#1f2328" text-anchor="start">1104 2026 · EAST 5.0 · 一表通 2.1 · 人行统计 · 金融统计</text>
+<text x="192" y="152" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="400" fill="#57606a" text-anchor="start">反洗钱 · 资本/流动性 · 五篇大文章 · 房地产/平台</text>
+<rect x="24" y="196" width="832" height="82" fill="#faf5ff" stroke="#e2e8f0" stroke-width="1" rx="6"/>
+<rect x="24" y="196" width="150" height="82" fill="#805ad5" rx="4"/>
+<text x="99" y="242" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">智慧应用层</text>
+<text x="192" y="224" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="400" fill="#1f2328" text-anchor="start">监管驾驶舱 · 风险预警 · 影响分析 · 差异说明</text>
+<text x="192" y="248" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="400" fill="#57606a" text-anchor="start">报告生成 · 监管知识库 · 检查应对 · 监管沟通</text>
+<rect x="24" y="292" width="832" height="82" fill="#ebf8ff" stroke="#e2e8f0" stroke-width="1" rx="6"/>
+<rect x="24" y="292" width="150" height="82" fill="#2b6cb0" rx="4"/>
+<text x="99" y="338" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">报送引擎层</text>
+<text x="192" y="320" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="400" fill="#1f2328" text-anchor="start">指标计算 · 报表/映射 · 规则校验（EAST 3,283 条）</text>
+<text x="192" y="344" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="400" fill="#57606a" text-anchor="start">任务调度 · 报送日历 · 版本/审批/回执 · 差异管理</text>
+<rect x="24" y="388" width="832" height="82" fill="#f0fff4" stroke="#e2e8f0" stroke-width="1" rx="6"/>
+<rect x="24" y="388" width="150" height="82" fill="#2f855a" rx="4"/>
+<text x="99" y="434" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">数据底座层</text>
+<text x="192" y="416" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="400" fill="#1f2328" text-anchor="start">源系统 → 贴源/整合 → 标准模型 → 监管集市/可信区</text>
+<text x="192" y="440" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="400" fill="#57606a" text-anchor="start">元数据 · 主数据 · 血缘 · 质量门禁 · 数据安全</text>
+<rect x="24" y="472" width="832" height="70" fill="#fff5f5" stroke="#e2e8f0" stroke-width="1" rx="6"/>
+<rect x="24" y="472" width="150" height="70" fill="#c53030" rx="4"/>
+<text x="99" y="512" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="14" font-weight="700" fill="#ffffff" text-anchor="middle">AI/治理层</text>
+<text x="192" y="500" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="400" fill="#1f2328" text-anchor="start">LLM/RAG/Agent · 模型风险 · 数据安全 · 权限/审计</text>
+<text x="192" y="524" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="400" fill="#57606a" text-anchor="start">Human-in-the-loop · 四眼原则 · 全程留痕</text>
+<text x="24" y="562" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" font-weight="400" fill="#57606a" text-anchor="start">治理保障：组织、制度、人才、预算、变革管理；数据责任：谁生产、谁负责，谁报送、谁负责。</text>
+</svg>

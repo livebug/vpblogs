@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="520" viewBox="0 0 880 520" role="img" style="max-width:100%;height:auto">
+<rect x="0" y="0" width="880" height="520" fill="#ffffff" />
+<text x="24" y="38" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="20" font-weight="700" fill="#1f2328" text-anchor="start">AI 场景优先级矩阵：先低风险、高价值</text>
+<text x="24" y="64" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13" font-weight="400" fill="#57606a" text-anchor="start">AI 辅助、人工负责；不直接报数，不替代监管责任</text>
+<line x1="24" y1="80" x2="856" y2="80" stroke="#e6e8eb" stroke-width="1.2" />
+<rect x="80" y="110" width="760" height="340" fill="#f7fafc" stroke="#cbd5e0" stroke-width="1"/>
+<line x1="460" y1="110" x2="460" y2="450" stroke="#cbd5e0" stroke-width="1.2" />
+<line x1="80" y1="280" x2="840" y2="280" stroke="#cbd5e0" stroke-width="1.2" />
+<text x="440" y="482" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="400" fill="#57606a" text-anchor="middle">风险/合规要求  →</text>
+<text x="44" y="280" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="400" fill="#57606a" text-anchor="middle">业务价值  ↑</text>
+<rect x="96" y="126" width="348" height="138" fill="#f0fff4" stroke="#e2e8f0" stroke-width="1" rx="6"/>
+<text x="112" y="152" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" font-weight="400" fill="#57606a" text-anchor="start">高价值 · 低风险</text>
+<text x="112" y="178" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="16" font-weight="700" fill="#2f855a" text-anchor="start">P0 立即做</text>
+<text x="112" y="206" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="400" fill="#2d3748" text-anchor="start">• 监管知识助手/口径解释</text>
+<text x="112" y="228" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="400" fill="#2d3748" text-anchor="start">• 新规影响分析</text>
+<text x="112" y="250" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="400" fill="#2d3748" text-anchor="start">• 差异说明/报告生成</text>
+<rect x="476" y="126" width="348" height="138" fill="#fffaf0" stroke="#e2e8f0" stroke-width="1" rx="6"/>
+<text x="492" y="152" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" font-weight="400" fill="#57606a" text-anchor="start">高价值 · 高风险</text>
+<text x="492" y="178" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="16" font-weight="700" fill="#dd6b20" text-anchor="start">P2 受控试点</text>
+<text x="492" y="206" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="400" fill="#2d3748" text-anchor="start">• 报送任务编排 Agent</text>
+<text x="492" y="228" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="400" fill="#2d3748" text-anchor="start">• 自动报数：不放开</text>
+<rect x="96" y="296" width="348" height="138" fill="#f7fafc" stroke="#e2e8f0" stroke-width="1" rx="6"/>
+<text x="112" y="322" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" font-weight="400" fill="#57606a" text-anchor="start">低价值 · 低风险</text>
+<text x="112" y="348" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="16" font-weight="700" fill="#718096" text-anchor="start">P3 观察</text>
+<text x="112" y="376" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="400" fill="#2d3748" text-anchor="start">• 通用聊天</text>
+<text x="112" y="398" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="400" fill="#2d3748" text-anchor="start">• 简单摘要</text>
+<rect x="476" y="296" width="348" height="138" fill="#fff5f5" stroke="#e2e8f0" stroke-width="1" rx="6"/>
+<text x="492" y="322" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" font-weight="400" fill="#57606a" text-anchor="start">低价值 · 高风险</text>
+<text x="492" y="348" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="16" font-weight="700" fill="#c53030" text-anchor="start">P4 不做</text>
+<text x="492" y="376" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="400" fill="#2d3748" text-anchor="start">• 自动改数</text>
+<text x="492" y="398" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="400" fill="#2d3748" text-anchor="start">• 黑盒决策</text>
+<text x="24" y="500" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="10.5" font-weight="400" fill="#8b949e" text-anchor="start">注：P1 扩面场景（质量根因/规则建议）位于 P0 与 P2 之间；AI 只提供建议，最终报送由人签批。</text>
+</svg>

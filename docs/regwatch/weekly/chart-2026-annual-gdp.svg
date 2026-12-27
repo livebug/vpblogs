@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="440" viewBox="0 0 880 440" role="img" style="max-width:100%;height:auto">
+<rect x="0" y="0" width="880" height="440" fill="#ffffff" />
+<text x="24" y="38" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="20" font-weight="700" fill="#1f2328" text-anchor="start">2026 年中国 GDP 单季同比</text>
+<text x="24" y="64" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13" font-weight="400" fill="#57606a" text-anchor="start">Q1—Q3 为实际值，Q4 为机构预测；全年预计 4.6% 左右，落在 4.5%—5.0% 目标区间</text>
+<line x1="24" y1="80" x2="856" y2="80" stroke="#e6e8eb" stroke-width="1" />
+<line x1="64" y1="340" x2="856" y2="340" stroke="#cbd5e0" stroke-width="1" />
+<text x="52" y="344" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" font-weight="400" fill="#8b949e" text-anchor="end">0</text>
+<line x1="64" y1="296.3636363636364" x2="856" y2="296.3636363636364" stroke="#e6e8eb" stroke-width="1" />
+<text x="52" y="300.3636363636364" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" font-weight="400" fill="#8b949e" text-anchor="end">1</text>
+<line x1="64" y1="252.72727272727272" x2="856" y2="252.72727272727272" stroke="#e6e8eb" stroke-width="1" />
+<text x="52" y="256.72727272727275" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" font-weight="400" fill="#8b949e" text-anchor="end">2</text>
+<line x1="64" y1="209.0909090909091" x2="856" y2="209.0909090909091" stroke="#e6e8eb" stroke-width="1" />
+<text x="52" y="213.0909090909091" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" font-weight="400" fill="#8b949e" text-anchor="end">3</text>
+<line x1="64" y1="165.45454545454544" x2="856" y2="165.45454545454544" stroke="#e6e8eb" stroke-width="1" />
+<text x="52" y="169.45454545454544" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" font-weight="400" fill="#8b949e" text-anchor="end">4</text>
+<line x1="64" y1="121.81818181818181" x2="856" y2="121.81818181818181" stroke="#e6e8eb" stroke-width="1" />
+<text x="52" y="125.81818181818181" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" font-weight="400" fill="#8b949e" text-anchor="end">5</text>
+<text x="40" y="90" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" font-weight="400" fill="#8b949e" text-anchor="start">同比（%）</text>
+<rect x="111" y="121.81818181818181" width="104" height="218.1818181818182" fill="#2b6cb0" rx="2"/>
+<text x="163" y="112.81818181818181" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13" font-weight="600" fill="#1f2328" text-anchor="middle">5.0</text>
+<text x="163" y="366" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="400" fill="#57606a" text-anchor="middle">一季度</text>
+<rect x="309" y="152.36363636363637" width="104" height="187.63636363636363" fill="#2b6cb0" rx="2"/>
+<text x="361" y="143.36363636363637" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13" font-weight="600" fill="#1f2328" text-anchor="middle">4.3</text>
+<text x="361" y="366" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="400" fill="#57606a" text-anchor="middle">二季度</text>
+<rect x="507" y="143.63636363636363" width="104" height="196.36363636363637" fill="#2b6cb0" rx="2"/>
+<text x="559" y="134.63636363636363" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13" font-weight="600" fill="#1f2328" text-anchor="middle">4.5</text>
+<text x="559" y="366" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="400" fill="#57606a" text-anchor="middle">三季度</text>
+<rect x="705" y="139.27272727272728" width="104" height="200.72727272727272" fill="#ebf8ff" stroke="#2b6cb0" stroke-width="1.5" stroke-dasharray="5 4" rx="2"/>
+<text x="757" y="130.27272727272728" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13" font-weight="600" fill="#1f2328" text-anchor="middle">4.6E</text>
+<text x="757" y="366" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12" font-weight="400" fill="#57606a" text-anchor="middle">四季度（预计）</text>
+<text x="24" y="416" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11" font-weight="400" fill="#8b949e" text-anchor="start">数据来源：国家统计局（2026-10-20、2026-12-15）；Q4 为机构预测（2026-12-15）。</text>
+</svg>

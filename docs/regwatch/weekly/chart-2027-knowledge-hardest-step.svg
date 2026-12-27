@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="500" viewBox="0 0 880 500" role="img" style="max-width:100%;height:auto">
+<rect x="0" y="0" width="880" height="500" fill="#ffffff" />
+<text x="24" y="38" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="20" font-weight="700" fill="#1f2328" text-anchor="start">最困难的一步：口径统一背后的三层障碍</text>
+<text x="24" y="64" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="13" font-weight="400" fill="#57606a" text-anchor="start">表面是口径不一致，中层是责任不清，底层是机制缺失</text>
+<line x1="24" y1="80" x2="856" y2="80" stroke="#e6e8eb" stroke-width="1.2" />
+<rect x="24" y="110" width="520" height="86" fill="#fff5f5" stroke="#cbd5e0" stroke-width="1" rx="6"/>
+<text x="40" y="142" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="15" font-weight="700" fill="#c53030" text-anchor="start">表面：口径不一致</text>
+<text x="40" y="168" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="400" fill="#2d3748" text-anchor="start">制度/文档/脚本/报表/Excel 各说各话</text>
+<rect x="24" y="210" width="520" height="86" fill="#fffaf0" stroke="#cbd5e0" stroke-width="1" rx="6"/>
+<text x="40" y="242" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="15" font-weight="700" fill="#dd6b20" text-anchor="start">中层：责任不清</text>
+<text x="40" y="268" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="400" fill="#2d3748" text-anchor="start">谁定口径/谁改源头/谁承担差异</text>
+<rect x="24" y="310" width="520" height="86" fill="#edf2f7" stroke="#cbd5e0" stroke-width="1" rx="6"/>
+<text x="40" y="342" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="15" font-weight="700" fill="#4a5568" text-anchor="start">底层：机制缺失</text>
+<text x="40" y="368" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="400" fill="#2d3748" text-anchor="start">授权/考核/历史包袱/跨部门利益</text>
+<rect x="580" y="110" width="276" height="286" fill="#f0fff4" stroke="#cbd5e0" stroke-width="1" rx="6"/>
+<text x="596" y="138" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="15" font-weight="700" fill="#2f855a" text-anchor="start">破局</text>
+<text x="596" y="170" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="400" fill="#2d3748" text-anchor="start">• 委员会授权</text>
+<text x="596" y="200" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="400" fill="#2d3748" text-anchor="start">• 一指标一口径一Owner</text>
+<text x="596" y="230" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="400" fill="#2d3748" text-anchor="start">• 口径仲裁流程</text>
+<text x="596" y="260" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="400" fill="#2d3748" text-anchor="start">• 新旧并行/差异说明</text>
+<text x="596" y="290" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="400" fill="#2d3748" text-anchor="start">• 源头系统改造</text>
+<text x="596" y="320" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="400" fill="#2d3748" text-anchor="start">• 考核与问责</text>
+<text x="596" y="350" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="11.5" font-weight="400" fill="#2d3748" text-anchor="start">• 版本/生效日期</text>
+<rect x="24" y="408" width="832" height="42" fill="#fff5f5" stroke="#feb2b2" stroke-width="1" rx="6"/>
+<text x="440" y="435" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="12.5" font-weight="700" fill="#c53030" text-anchor="middle">如果这一步做不成，知识库只是文档库，AI 只会把错误口径说得更流利。</text>
+<text x="24" y="478" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-size="10.5" font-weight="400" fill="#57606a" text-anchor="start">最难的不是写 SQL、解析 Excel、上大模型，而是让业务/财务/科技接受同一个口径，并有人对口径负责、对源头改造负责。</text>
+</svg>
