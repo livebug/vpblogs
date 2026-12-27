@@ -92,7 +92,6 @@ button { font: inherit; }
     0 0 0 1px rgba(148, 163, 184, 0.13) inset,
     0 0 80px color-mix(in srgb, var(--accent) 6%, transparent);
   z-index: 2;
-  perspective: 1800px;
 }
 
 .deck::before {
@@ -132,12 +131,9 @@ button { font: inherit; }
   padding: 78px 72px 64px;
   opacity: 0;
   visibility: hidden;
-  transform: translateY(10px) scale(0.997);
+  transform: translateY(12px);
   transition: opacity 0.32s ease, transform 0.36s ease, visibility 0.32s;
   pointer-events: none;
-  transform-style: preserve-3d;
-  backface-visibility: hidden;
-  will-change: transform, opacity;
 }
 .slide.is-active {
   opacity: 1;
@@ -197,16 +193,16 @@ body.static *::after {
   }
 }
 @keyframes slide-in-next {
-  from { opacity: 0; transform: translateX(48px) rotateY(-6deg) scale(0.985); }
+  from { opacity: 0; transform: translateX(44px); }
   to { opacity: 1; transform: none; }
 }
 @keyframes slide-in-prev {
-  from { opacity: 0; transform: translateX(-48px) rotateY(6deg) scale(0.985); }
+  from { opacity: 0; transform: translateX(-44px); }
   to { opacity: 1; transform: none; }
 }
 @keyframes deck-glow {
-  from { transform: translate3d(-3%, -2%, 0) scale(1); opacity: 0.55; }
-  to { transform: translate3d(3%, 2%, 0) scale(1.06); opacity: 0.78; }
+  from { transform: translate3d(-3%, -2%, 0); opacity: 0.55; }
+  to { transform: translate3d(3%, 2%, 0); opacity: 0.78; }
 }
 @keyframes fade-in {
   from { opacity: 0; }
@@ -319,7 +315,7 @@ body.static *::after {
 .slide-title em {
   font-style: normal;
   color: var(--accent);
-  text-shadow: 0 0 30px color-mix(in srgb, var(--accent) 26%, transparent);
+  text-shadow: 0 0 12px color-mix(in srgb, var(--accent) 16%, transparent);
 }
 .slide-title .soft {
   color: var(--muted);
@@ -874,16 +870,16 @@ body.static *::after {
 }
 
 @keyframes float-art {
-  0%, 100% { transform: translateY(0) scale(1); }
-  50% { transform: translateY(-6px) scale(1.008); }
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
 }
 @keyframes art-in {
   from { opacity: 0; transform: scale(0.97); }
   to { opacity: 1; transform: none; }
 }
 @keyframes halo-pulse {
-  0%, 100% { transform: scale(1); opacity: 0.72; }
-  50% { transform: scale(1.045); opacity: 1; }
+  0%, 100% { opacity: 0.72; }
+  50% { opacity: 1; }
 }
 @keyframes orbit {
   to { transform: rotate(360deg); }
@@ -1030,7 +1026,7 @@ body.static *::after {
 .svg-packet.d5 { animation-delay: 2.05s; }
 
 @keyframes diagram-in {
-  from { opacity: 0; transform: translateY(8px) scale(0.985); }
+  from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: none; }
 }
 @keyframes draw-line {
